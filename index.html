@@ -1,0 +1,2637 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PINTERAMIA — Pusat Interaktif Remaja Anti Anemia</title>
+  <meta name="description" content="Media edukasi kesehatan interaktif untuk remaja mengenai pengertian, penyebab, tanda gejala, dampak, dan pencegahan anemia." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            peach: {
+              DEFAULT: '#F8C8B4',
+              soft: '#FFF3EE',
+              medium: '#F3B298',
+              dark: '#D97B59'
+            },
+            teal: {
+              deep: '#1E6288',
+              darker: '#154A68',
+              light: '#E6F2F8'
+            },
+            crimson: {
+              DEFAULT: '#D9383A',
+              light: '#FDECEC'
+            },
+            slate: {
+              dark: '#1E293B'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Nunito"', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 30px -5px rgba(30, 41, 59, 0.08)',
+            card: '0 8px 20px -4px rgba(30, 98, 136, 0.12)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #1E293B;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-nunito {
+      font-family: 'Nunito', sans-serif;
+    }
+    .page-section {
+      display: none;
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+    .page-section.active {
+      display: block;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .card-lift {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 32px -8px rgba(30, 41, 59, 0.16);
+    }
+    /* Dropdown hover & focus */
+    .dropdown:hover .dropdown-menu,
+    .dropdown.open .dropdown-menu {
+      display: block;
+      animation: fadeSlideUp 0.2s ease-out;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF3EE;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E6288;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-peach selection:text-slate-dark flex flex-col min-h-screen">
+
+  <!-- ===================================================================== -->
+  <!-- KONFIGURASI LINK EKSTERNAL (YOUTUBE & GOOGLE DRIVE MODUL PDF)         -->
+  <!-- Ubah link di bawah ini atau lewat tombol "Pengaturan Link Publikasi"  -->
+  <!-- ===================================================================== -->
+  <script>
+    const DEFAULT_MEDIA_CONFIG = {
+      videoGejala1Title: "Mengenal Gejala Anemia pada Remaja",
+      videoGejala1Source: "Edukasi Kesehatan Remaja",
+      videoGejala1Url: "https://www.youtube.com/embed/dQw4w9WgXcQ", // Ganti dengan link YouTube embed asli
+      videoGejala1External: "https://www.youtube.com/results?search_query=mengenal+gejala+anemia+pada+remaja",
+
+      videoGejala2Title: "Mengenal Gejala Anemia pada Remaja — Ayo Sehat Kemenkes",
+      videoGejala2Source: "Ayo Sehat Kementerian Kesehatan RI",
+      videoGejala2Url: "https://youtube.com/shorts/Fo-uxj2sgiw?si=gJuRTFSRUGlTsK6l", // Ganti dengan link YouTube Ayo Sehat Kemenkes
+      videoGejala2External: "https://www.youtube.com/shorts/Fo-uxj2sgiw",
+
+      videoPencegahanTitle: "Perilaku Nyata Pencegahan Anemia pada Remaja",
+      videoPencegahanSource: "Video Edukasi Pencegahan Anemia",
+      videoPencegahanUrl: "https://youtube.com/shorts/Fo-uxj2sgiw?si=5Cha0_FN8fvHdVto", // Ganti dengan link YouTube pencegahan anemia
+      videoPencegahanExternal: "https://www.youtube.com/results?search_query=perilaku+nyata+pencegahan+anemia+remaja",
+
+      modulBkkbnUrl: "https://drive.google.com/drive/search?q=Modul%20Edukasi%20dan%20Aksi%20Remaja%20untuk%20Gizi%20dan%20Pencegahan%20Anemia",
+      bukuSakuKemenkesUrl: "https://ayosehat.kemkes.go.id/buku-saku-pencegahan-anemia-pada-ibu-hamil-dan-remaja-putri"
+    };
+
+    let mediaConfig = JSON.parse(localStorage.getItem('pinteramia_media_config')) || { ...DEFAULT_MEDIA_CONFIG };
+  </script>
+
+  <!-- STICKY TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-50 bg-teal-darker/95 backdrop-blur-md text-white shadow-md border-b border-white/10">
+    <!-- Reading / Learning Progress Bar -->
+    <div class="w-full h-1.5 bg-teal-deep">
+      <div id="learningProgressBar" class="h-full bg-gradient-to-r from-peach via-amber-300 to-crimson transition-all duration-500" style="width: 12.5%"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-crimson flex items-center justify-center shadow-md group-hover:scale-105 transition-transform border-2 border-peach">
+            <!-- Red Blood Cell Mini Emblem -->
+            <svg viewBox="0 0 40 40" class="w-6 h-6" fill="none">
+              <path d="M20 5C20 5 9 17.5 9 25C9 31.075 13.925 36 20 36C26.075 36 31 31.075 31 25C31 17.5 20 5 20 5Z" fill="#FFFFFF"/>
+              <path d="M16 24.5C16 26.7 17.8 28.5 20 28.5C22.2 28.5 24 26.7 24 24.5" stroke="#D9383A" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="16.5" cy="21" r="1.5" fill="#1E293B"/>
+              <circle cx="23.5" cy="21" r="1.5" fill="#1E293B"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-nunito font-extrabold text-lg sm:text-xl tracking-wide text-white block leading-none">PINTERAMIA</span>
+            <span class="text-[10px] sm:text-[11px] text-peach font-medium tracking-wider block mt-0.5">Pusat Interaktif Remaja Anti Anemia</span>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation (8 Links) -->
+        <nav class="hidden xl:flex items-center space-x-1 text-sm font-semibold" aria-label="Navigasi Utama">
+          <button data-nav="home" onclick="navigateTo('home')" class="nav-btn px-3 py-2 rounded-lg transition-colors hover:bg-white/10">Home</button>
+          <button data-nav="pengertian" onclick="navigateTo('pengertian')" class="nav-btn px-3 py-2 rounded-lg transition-colors hover:bg-white/10">Pengertian</button>
+          <button data-nav="penyebab" onclick="navigateTo('penyebab')" class="nav-btn px-3 py-2 rounded-lg transition-colors hover:bg-white/10">Penyebab</button>
+          <button data-nav="gejala" onclick="navigateTo('gejala')" class="nav-btn px-3 py-2 rounded-lg transition-colors hover:bg-white/10">Tanda dan Gejala</button>
+          <button data-nav="dampak" onclick="navigateTo('dampak')" class="nav-btn px-3 py-2 rounded-lg transition-colors hover:bg-white/10">Dampak</button>
+
+          <!-- Pencegahan Dropdown -->
+          <div class="relative dropdown" id="pencegahanDropdown">
+            <button data-nav="pencegahan" onclick="navigateTo('pencegahan')" class="nav-btn px-3 py-2 rounded-lg transition-colors hover:bg-white/10 inline-flex items-center gap-1">
+              <span>Pencegahan</span>
+              <svg class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="dropdown-menu hidden absolute left-0 mt-1 w-72 bg-white text-slate-dark rounded-2xl shadow-xl border border-slate-100 py-2 z-50">
+              <button onclick="navigateTo('pencegahan', 'gizi')" class="w-full text-left px-4 py-3 hover:bg-peach-soft flex items-start gap-3 transition-colors rounded-xl mx-auto">
+                <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 font-bold text-xs">🥗</span>
+                <div>
+                  <p class="font-bold text-sm text-slate-dark leading-snug">Konsumsi Makanan Bergizi Seimbang</p>
+                  <p class="text-xs text-slate-500 mt-0.5">Panduan Isi Piringku & sumber zat besi</p>
+                </div>
+              </button>
+              <button onclick="navigateTo('pencegahan', 'ttd')" class="w-full text-left px-4 py-3 hover:bg-peach-soft flex items-start gap-3 transition-colors rounded-xl mx-auto border-t border-slate-100">
+                <span class="w-8 h-8 rounded-lg bg-crimson-light text-crimson flex items-center justify-center shrink-0 font-bold text-xs">💊</span>
+                <div>
+                  <p class="font-bold text-sm text-slate-dark leading-snug">Konsumsi Tablet Tambah Darah (TTD)</p>
+                  <p class="text-xs text-slate-500 mt-0.5">Aturan minum & tracker mingguan</p>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <button data-nav="modul" onclick="navigateTo('modul')" class="nav-btn px-3 py-2 rounded-lg transition-colors hover:bg-white/10">Modul Anemia</button>
+          <button data-nav="kuis" onclick="navigateTo('kuis')" class="nav-btn px-3.5 py-2 rounded-xl bg-peach text-slate-dark font-bold hover:bg-white transition-colors shadow-sm ml-1">Kuis dan Game</button>
+        </nav>
+
+        <!-- Progress Badge + Mobile Hamburger -->
+        <div class="flex items-center gap-2">
+          <div id="visitedCounterBadge" class="hidden sm:flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-full text-xs font-semibold text-peach border border-white/15" title="Progres eksplorasi materi">
+            <span>Materi:</span>
+            <span id="visitedCountText" class="text-white font-bold">1/8</span>
+          </div>
+
+          <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="xl:hidden p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white focus:outline-none" aria-label="Buka Menu">
+            <svg id="hamburgerIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="closeMenuIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden xl:hidden bg-teal-darker border-t border-white/10 px-4 pt-3 pb-5 space-y-1.5 shadow-2xl">
+      <button data-nav="home" onclick="navigateTo('home'); toggleMobileMenu(false)" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl font-semibold hover:bg-white/10 flex justify-between items-center">Home</button>
+      <button data-nav="pengertian" onclick="navigateTo('pengertian'); toggleMobileMenu(false)" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl font-semibold hover:bg-white/10 flex justify-between items-center">Pengertian</button>
+      <button data-nav="penyebab" onclick="navigateTo('penyebab'); toggleMobileMenu(false)" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl font-semibold hover:bg-white/10 flex justify-between items-center">Penyebab</button>
+      <button data-nav="gejala" onclick="navigateTo('gejala'); toggleMobileMenu(false)" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl font-semibold hover:bg-white/10 flex justify-between items-center">Tanda dan Gejala</button>
+      <button data-nav="dampak" onclick="navigateTo('dampak'); toggleMobileMenu(false)" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl font-semibold hover:bg-white/10 flex justify-between items-center">Dampak</button>
+
+      <!-- Mobile Pencegahan Accordion -->
+      <div class="rounded-xl bg-white/5 overflow-hidden">
+        <button data-nav="pencegahan" onclick="navigateTo('pencegahan'); toggleMobileMenu(false)" class="mobile-nav-btn w-full text-left px-4 py-3 font-semibold hover:bg-white/10 flex justify-between items-center">
+          <span>Pencegahan</span>
+          <span class="text-xs text-peach">2 Pilar</span>
+        </button>
+        <div class="pl-6 pr-3 pb-2 space-y-1">
+          <button onclick="navigateTo('pencegahan', 'gizi'); toggleMobileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-xs text-peach hover:bg-white/10 block">↳ Konsumsi Makanan Bergizi Seimbang</button>
+          <button onclick="navigateTo('pencegahan', 'ttd'); toggleMobileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-xs text-peach hover:bg-white/10 block">↳ Konsumsi Tablet Tambah Darah (TTD)</button>
+        </div>
+      </div>
+
+      <button data-nav="modul" onclick="navigateTo('modul'); toggleMobileMenu(false)" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl font-semibold hover:bg-white/10 flex justify-between items-center">Modul Anemia</button>
+      <button data-nav="kuis" onclick="navigateTo('kuis'); toggleMobileMenu(false)" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl font-bold bg-peach text-slate-dark mt-2 flex justify-between items-center">
+        <span>Kuis dan Game</span>
+        <span>🎮</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- HERO BANNER (DINAMIS SESUAI HALAMAN AKTIF, ILUSTRASI SEKOLAH & REMAJA) -->
+  <!-- ===================================================================== -->
+  <section class="relative w-full overflow-hidden bg-teal-darker text-white select-none">
+    <!-- Custom Illustrated School & Teenage Students Background SVG -->
+    <div class="absolute inset-0 pointer-events-none opacity-45">
+      <svg viewBox="0 0 1440 340" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1E6288"/>
+            <stop offset="100%" stop-color="#123C54"/>
+          </linearGradient>
+        </defs>
+        <rect width="1440" height="340" fill="url(#skyGrad)"/>
+        <!-- School Building Silhouette & Warm Brick Facade -->
+        <rect x="280" y="65" width="880" height="275" rx="12" fill="#8C4A3C"/>
+        <rect x="520" y="30" width="400" height="310" rx="10" fill="#9E5646"/>
+        <!-- Roof & Clock Tower -->
+        <polygon points="500,35 720,0 940,35" fill="#5D3229"/>
+        <circle cx="720" cy="48" r="22" fill="#FFF3EE" stroke="#1E293B" stroke-width="3"/>
+        <path d="M720 36V48L729 53" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- School Windows -->
+        <g fill="#BFE3F7" opacity="0.75">
+          <rect x="330" y="105" width="55" height="75" rx="6"/>
+          <rect x="415" y="105" width="55" height="75" rx="6"/>
+          <rect x="330" y="205" width="55" height="75" rx="6"/>
+          <rect x="415" y="205" width="55" height="75" rx="6"/>
+          <rect x="970" y="105" width="55" height="75" rx="6"/>
+          <rect x="1055" y="105" width="55" height="75" rx="6"/>
+          <rect x="970" y="205" width="55" height="75" rx="6"/>
+          <rect x="1055" y="205" width="55" height="75" rx="6"/>
+        </g>
+        <!-- Foliage / Trees Left & Right -->
+        <circle cx="140" cy="240" r="115" fill="#1C5D53"/>
+        <circle cx="240" cy="285" r="85" fill="#267367"/>
+        <circle cx="1300" cy="240" r="115" fill="#1C5D53"/>
+        <circle cx="1200" cy="285" r="85" fill="#267367"/>
+
+        <!-- Stylized Indonesian Teenage Students Group (Center-Bottom) -->
+        <!-- Student 1 (Male Student Left) -->
+        <g transform="translate(475, 130)">
+          <path d="M25 130C25 98 52 85 80 85C108 85 135 98 135 130V210H25V130Z" fill="#5A8F3D"/>
+          <rect x="52" y="85" width="56" height="125" fill="#FFFFFF"/>
+          <circle cx="80" cy="52" r="34" fill="#F2C2A5"/>
+          <path d="M46 46C46 22 65 12 84 14C104 16 116 28 114 48C102 34 64 34 46 46Z" fill="#231F20"/>
+        </g>
+        <!-- Student 2 (Hijab-Wearing Female Student) -->
+        <g transform="translate(595, 145)">
+          <path d="M20 120C20 88 46 72 75 72C104 72 130 88 130 120V195H20V120Z" fill="#D8C3B8"/>
+          <circle cx="75" cy="52" r="36" fill="#E6D5CC"/>
+          <circle cx="75" cy="54" r="27" fill="#F6C9AE"/>
+          <path d="M45 75L75 135L105 75" fill="#E6D5CC"/>
+        </g>
+        <!-- Student 3 (Male Student Center-Right) -->
+        <g transform="translate(725, 155)">
+          <path d="M20 115C20 88 45 75 72 75C99 75 124 88 124 115V185H20V115Z" fill="#3B6E8C"/>
+          <circle cx="72" cy="48" r="30" fill="#F2C2A5"/>
+          <path d="M42 42C45 20 68 14 88 18C100 21 104 32 102 44C86 33 58 33 42 42Z" fill="#2C2523"/>
+        </g>
+        <!-- Student 4 (Female Student Right) -->
+        <g transform="translate(840, 125)">
+          <circle cx="112" cy="55" r="24" fill="#3D2B24"/>
+          <path d="M25 135C25 102 50 88 78 88C106 88 130 102 130 135V215H25V135Z" fill="#D96B6B"/>
+          <circle cx="78" cy="54" r="33" fill="#F7CCB0"/>
+          <path d="M45 48C48 22 72 14 95 20C108 24 112 38 110 50C94 34 62 34 45 48Z" fill="#3D2B24"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Dark Gradient Overlay for Crisp Typography Contrast -->
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-900/65 via-teal-darker/75 to-slate-900/80"></div>
+
+    <!-- Dynamic Hero Text Content -->
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 md:py-20 text-center">
+      <div id="heroBreadcrumb" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-peach text-xs sm:text-sm font-semibold mb-4">
+        <span>Platform Edukasi Kesehatan Remaja</span>
+      </div>
+      <h1 id="heroTitle" class="font-nunito font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight text-white drop-shadow-md">
+        PINTERAMIA
+      </h1>
+      <p id="heroSubtitle" class="mt-3 sm:mt-4 text-base sm:text-xl md:text-2xl font-medium text-peach-soft max-w-2xl mx-auto drop-shadow">
+        Pusat Interaktif Remaja Anti Anemia
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT CONTAINER (SINGLE PAGE APPLICATION ROUTING)              -->
+  <!-- ===================================================================== -->
+  <main class="flex-grow">
+
+    <!-- =================================================================== -->
+    <!-- PAGE 1: HOME (#home)                                                -->
+    <!-- =================================================================== -->
+    <section id="page-home" class="page-section active">
+      <!-- Intro Bar -->
+      <div class="bg-peach py-8 sm:py-12 px-4 sm:px-6 lg:px-8 border-b border-peach-medium/40">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/80 text-teal-deep font-bold text-xs uppercase tracking-wider mb-2 shadow-sm">
+              Jelajahi Materi Interaktif
+            </span>
+            <h2 class="font-nunito font-extrabold text-2xl sm:text-3xl md:text-4xl text-slate-dark">
+              Selamat Datang, Remaja Anti Anemia!
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-slate-700">
+              Pilih menu di bawah ini untuk mempelajari tentang anemia, mengecek status Hb, hingga menguji pengetahuanmu lewat kuis dan game seru.
+            </p>
+          </div>
+
+          <!-- ROW 1: 3 Cards (Pengertian, Penyebab, Tanda dan Gejala) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto mb-6">
+            <!-- Card 1: Pengertian -->
+            <button onclick="navigateTo('pengertian')" class="card-lift relative bg-white rounded-3xl p-6 text-center shadow-soft border border-white/80 flex flex-col items-center group focus:outline-none">
+              <span id="badge-pengertian" class="hidden absolute top-4 right-4 bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">✓ Dibaca</span>
+              <div class="w-28 h-28 rounded-2xl bg-sky-50 flex items-center justify-center mb-4 p-3 group-hover:scale-105 transition-transform">
+                <!-- Clipboard + Magnifying Glass + Chart SVG -->
+                <svg viewBox="0 0 120 120" class="w-full h-full">
+                  <rect x="22" y="18" width="66" height="84" rx="10" fill="#FFFFFF" stroke="#1E6288" stroke-width="4"/>
+                  <rect x="40" y="12" width="30" height="12" rx="4" fill="#F8C8B4" stroke="#1E6288" stroke-width="3"/>
+                  <rect x="34" y="36" width="12" height="12" rx="3" fill="#D9383A"/>
+                  <line x1="52" y1="42" x2="76" y2="42" stroke="#1E6288" stroke-width="4" stroke-linecap="round"/>
+                  <rect x="34" y="56" width="12" height="12" rx="3" fill="#22C55E"/>
+                  <line x1="52" y1="62" x2="76" y2="62" stroke="#1E6288" stroke-width="4" stroke-linecap="round"/>
+                  <rect x="34" y="76" width="12" height="12" rx="3" fill="#F59E0B"/>
+                  <line x1="52" y1="82" x2="68" y2="82" stroke="#1E6288" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="82" cy="76" r="18" fill="#E0F2FE" stroke="#1E6288" stroke-width="4"/>
+                  <line x1="95" y1="89" x2="108" y2="102" stroke="#1E6288" stroke-width="6" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3 class="font-nunito font-extrabold text-xl text-slate-dark group-hover:text-teal-deep transition-colors">Pengertian</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1.5">Definisi anemia, batas kadar Hb WHO & data prevalensi remaja.</p>
+            </button>
+
+            <!-- Card 2: Penyebab -->
+            <button onclick="navigateTo('penyebab')" class="card-lift relative bg-white rounded-3xl p-6 text-center shadow-soft border border-white/80 flex flex-col items-center group focus:outline-none">
+              <span id="badge-penyebab" class="hidden absolute top-4 right-4 bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">✓ Dibaca</span>
+              <div class="w-28 h-28 rounded-2xl bg-rose-50 flex items-center justify-center mb-4 p-3 group-hover:scale-105 transition-transform">
+                <!-- Menstruation & Low Iron Illustration SVG -->
+                <svg viewBox="0 0 120 120" class="w-full h-full">
+                  <circle cx="60" cy="60" r="46" fill="#FDECEC"/>
+                  <!-- Blood drops -->
+                  <path d="M28 34C28 34 22 42 22 47C22 50.3 24.7 53 28 53C31.3 53 34 50.3 34 47C34 42 28 34 28 34Z" fill="#D9383A"/>
+                  <path d="M92 38C92 38 86 46 86 51C86 54.3 88.7 57 92 57C95.3 57 98 54.3 98 51C98 46 92 38 92 38Z" fill="#D9383A"/>
+                  <!-- Teenage Girl Character -->
+                  <circle cx="60" cy="40" r="15" fill="#F5C3A6"/>
+                  <path d="M44 40C44 26 52 20 60 20C68 20 76 26 76 40C72 30 48 30 44 40Z" fill="#3B2F2F"/>
+                  <path d="M38 95C38 74 47 62 60 62C73 62 82 74 82 95H38Z" fill="#E05A5A"/>
+                  <!-- Comfort Heat Pack -->
+                  <rect x="49" y="72" width="22" height="18" rx="6" fill="#38BDF8" stroke="#1E6288" stroke-width="2.5"/>
+                </svg>
+              </div>
+              <h3 class="font-nunito font-extrabold text-xl text-slate-dark group-hover:text-teal-deep transition-colors">Penyebab</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1.5">6 faktor utama penyebab anemia pada remaja putri & putra.</p>
+            </button>
+
+            <!-- Card 3: Tanda dan Gejala -->
+            <button onclick="navigateTo('gejala')" class="card-lift relative bg-white rounded-3xl p-6 text-center shadow-soft border border-white/80 flex flex-col items-center group sm:col-span-2 lg:col-span-1 focus:outline-none">
+              <span id="badge-gejala" class="hidden absolute top-4 right-4 bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">✓ Dibaca</span>
+              <div class="w-28 h-28 rounded-2xl bg-amber-50 flex items-center justify-center mb-4 p-3 group-hover:scale-105 transition-transform">
+                <!-- Dizzy / 5L Symptoms Illustration SVG -->
+                <svg viewBox="0 0 120 120" class="w-full h-full">
+                  <circle cx="60" cy="64" r="42" fill="#FEF3C7"/>
+                  <!-- Dizzy Halo -->
+                  <ellipse cx="60" cy="24" rx="24" ry="7" fill="none" stroke="#D9383A" stroke-width="2.5" stroke-dasharray="6 4"/>
+                  <path d="M32 32L24 26M88 32L96 26" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+                  <!-- Person holding head -->
+                  <circle cx="60" cy="52" r="17" fill="#F5C3A6"/>
+                  <path d="M42 54C42 35 50 28 60 28C70 28 78 35 78 54" fill="#2D2424"/>
+                  <path d="M35 102C35 80 46 72 60 72C74 72 85 80 85 102H35Z" fill="#3B82F6"/>
+                  <path d="M40 76L44 54M80 76L76 54" stroke="#F5C3A6" stroke-width="6" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3 class="font-nunito font-extrabold text-xl text-slate-dark group-hover:text-teal-deep transition-colors">Tanda dan Gejala</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1.5">Kenali gejala 5L, video edukasi & skrining gejala mandiri.</p>
+            </button>
+          </div>
+
+          <!-- ROW 2: 2 Cards Centered (Dampak, Pencegahan) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto mb-6">
+            <!-- Card 4: Dampak -->
+            <button onclick="navigateTo('dampak')" class="card-lift relative bg-white rounded-3xl p-6 text-center shadow-soft border border-white/80 flex flex-col items-center group focus:outline-none">
+              <span id="badge-dampak" class="hidden absolute top-4 right-4 bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">✓ Dibaca</span>
+              <div class="w-28 h-28 rounded-2xl bg-purple-50 flex items-center justify-center mb-4 p-3 group-hover:scale-105 transition-transform">
+                <!-- Impact & Question Marks SVG -->
+                <svg viewBox="0 0 120 120" class="w-full h-full">
+                  <circle cx="60" cy="62" r="42" fill="#F3E8FF"/>
+                  <text x="26" y="36" fill="#D9383A" font-weight="800" font-size="18">?</text>
+                  <text x="56" y="24" fill="#1E6288" font-weight="800" font-size="20">?</text>
+                  <text x="86" y="38" fill="#D9383A" font-weight="800" font-size="18">?</text>
+                  <circle cx="60" cy="54" r="16" fill="#F5C3A6"/>
+                  <path d="M43 56C43 38 51 32 60 32C69 32 77 38 77 56" fill="#4A352F"/>
+                  <path d="M36 102C36 82 47 73 60 73C73 73 84 82 84 102H36Z" fill="#F97316"/>
+                </svg>
+              </div>
+              <h3 class="font-nunito font-extrabold text-xl text-slate-dark group-hover:text-teal-deep transition-colors">Dampak</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1.5">4 dampak serius anemia bagi kesehatan, prestasi & masa depan.</p>
+            </button>
+
+            <!-- Card 5: Pencegahan -->
+            <button onclick="navigateTo('pencegahan')" class="card-lift relative bg-white rounded-3xl p-6 text-center shadow-soft border border-white/80 flex flex-col items-center group focus:outline-none">
+              <span id="badge-pencegahan" class="hidden absolute top-4 right-4 bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">✓ Dibaca</span>
+              <div class="w-28 h-28 rounded-2xl bg-emerald-50 flex items-center justify-center mb-4 p-3 group-hover:scale-105 transition-transform">
+                <!-- Healthy Prevention & Shield SVG -->
+                <svg viewBox="0 0 120 120" class="w-full h-full">
+                  <circle cx="60" cy="62" r="42" fill="#DCFCE7"/>
+                  <circle cx="30" cy="36" r="11" fill="#FACC15"/>
+                  <path d="M56 32L60 24L64 32" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="60" cy="54" r="16" fill="#F5C3A6"/>
+                  <path d="M44 50C44 35 52 30 60 30C68 30 76 35 76 50" fill="#231F20"/>
+                  <path d="M36 102C36 82 47 73 60 73C73 73 84 82 84 102H36Z" fill="#10B981"/>
+                  <path d="M54 57C57 60 63 60 66 57" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                </svg>
+              </div>
+              <h3 class="font-nunito font-extrabold text-xl text-slate-dark group-hover:text-teal-deep transition-colors">Pencegahan</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1.5">Panduan Isi Piringku & konsumsi rutin Tablet Tambah Darah.</p>
+            </button>
+          </div>
+
+          <!-- ROW 3: 2 Cards Centered (Modul Anemia, Kuis dan Game) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
+            <!-- Card 6: Modul Anemia -->
+            <button onclick="navigateTo('modul')" class="card-lift relative bg-white rounded-3xl p-6 text-center shadow-soft border border-white/80 flex flex-col items-center group focus:outline-none">
+              <span id="badge-modul" class="hidden absolute top-4 right-4 bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">✓ Dibaca</span>
+              <div class="w-28 h-28 rounded-2xl bg-indigo-50 flex items-center justify-center mb-4 p-3 group-hover:scale-105 transition-transform">
+                <!-- Stack of Books SVG -->
+                <svg viewBox="0 0 120 120" class="w-full h-full">
+                  <rect x="24" y="78" width="72" height="18" rx="5" fill="#1E6288"/>
+                  <rect x="28" y="82" width="60" height="10" rx="2" fill="#FFFFFF"/>
+                  <rect x="28" y="58" width="68" height="18" rx="5" fill="#D9383A"/>
+                  <rect x="32" y="62" width="56" height="10" rx="2" fill="#FFF3EE"/>
+                  <rect x="22" y="38" width="70" height="18" rx="5" fill="#F59E0B"/>
+                  <rect x="26" y="42" width="58" height="10" rx="2" fill="#FEF3C7"/>
+                  <rect x="30" y="20" width="62" height="16" rx="5" fill="#10B981"/>
+                </svg>
+              </div>
+              <h3 class="font-nunito font-extrabold text-xl text-slate-dark group-hover:text-teal-deep transition-colors">Modul Anemia</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1.5">Akses Modul BKKBN & Buku Saku Kemenkes RI Tahun 2023.</p>
+            </button>
+
+            <!-- Card 7: Kuis dan Game -->
+            <button onclick="navigateTo('kuis')" class="card-lift relative bg-white rounded-3xl p-6 text-center shadow-soft border border-white/80 flex flex-col items-center group focus:outline-none">
+              <span id="badge-kuis" class="hidden absolute top-4 right-4 bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">✓ Selesai</span>
+              <div class="w-28 h-28 rounded-2xl bg-teal-light flex items-center justify-center mb-4 p-3 group-hover:scale-105 transition-transform">
+                <!-- Interactive Board Game / Quiz SVG -->
+                <svg viewBox="0 0 120 120" class="w-full h-full">
+                  <rect x="18" y="18" width="84" height="84" rx="16" fill="#1E6288"/>
+                  <rect x="28" y="28" width="28" height="28" rx="6" fill="#F8C8B4"/>
+                  <rect x="64" y="28" width="28" height="28" rx="6" fill="#38BDF8"/>
+                  <rect x="28" y="64" width="28" height="28" rx="6" fill="#FACC15"/>
+                  <rect x="64" y="64" width="28" height="28" rx="6" fill="#4ADE80"/>
+                  <circle cx="42" cy="42" r="7" fill="#D9383A"/>
+                  <path d="M72 42L77 47L86 37" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <text x="37" y="84" fill="#1E293B" font-weight="800" font-size="16">?</text>
+                  <circle cx="78" cy="78" r="7" fill="#FFFFFF"/>
+                </svg>
+              </div>
+              <h3 class="font-nunito font-extrabold text-xl text-slate-dark group-hover:text-teal-deep transition-colors">Kuis dan Game</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1.5">Evaluasi Pre/Post-Test & Game Mitos vs Fakta Anemia.</p>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Interactive CTA Banner -->
+      <div class="bg-white py-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto bg-gradient-to-r from-teal-darker via-teal-deep to-teal-darker rounded-3xl p-6 sm:p-8 md:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="flex items-center gap-4 sm:gap-5 text-center md:text-left flex-col sm:flex-row">
+            <div class="w-16 h-16 rounded-2xl bg-crimson flex items-center justify-center shrink-0 shadow-lg border-2 border-peach">
+              <span class="text-3xl">🩸</span>
+            </div>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-peach/20 text-peach text-xs font-bold mb-1">Fitur Interaktif Kesehatan</span>
+              <h3 class="font-nunito font-extrabold text-xl sm:text-2xl text-white">Sudah Tahu Status Kadar Hb-mu?</h3>
+              <p class="text-sm text-sky-100 mt-1 max-w-xl">
+                Cek klasifikasi kadar Hemoglobin (Hb) sesuai standar WHO atau lakukan skrining mandiri gejala anemia dalam 1 menit!
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3 shrink-0">
+            <button onclick="navigateTo('pengertian', 'kalkulator-hb')" class="px-5 py-3 rounded-xl bg-peach text-slate-dark font-bold text-sm hover:bg-white transition-colors shadow-md">
+              Cek Kadar Hb (WHO)
+            </button>
+            <button onclick="navigateTo('gejala', 'skrining-gejala')" class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm border border-white/25 transition-colors">
+              Skrining Gejala
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 2: PENGERTIAN (#pengertian)                                    -->
+    <!-- =================================================================== -->
+    <section id="page-pengertian" class="page-section">
+      <!-- Subheader -->
+      <div class="bg-white border-b border-slate-200 py-5 px-4 text-center">
+        <h2 class="font-nunito font-extrabold text-2xl sm:text-3xl text-slate-dark">Apa itu anemia?</h2>
+      </div>
+
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
+        <!-- Section 1: Apa itu anemia? -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-slate-100 flex flex-col md:flex-row items-center gap-8">
+          <!-- Cute Red Blood Cell Character SVG -->
+          <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-3xl bg-sky-100/80 p-4 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 180 180" class="w-full h-full">
+              <!-- IV / Hb Stand on Right -->
+              <line x1="145" y1="25" x2="145" y2="155" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+              <line x1="130" y1="155" x2="160" y2="155" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+              <rect x="135" y="35" width="20" height="32" rx="6" fill="#FCA5A5" stroke="#1E293B" stroke-width="2.5"/>
+              <rect x="137" y="47" width="16" height="18" rx="4" fill="#D9383A"/>
+              <path d="M145 67C145 85 120 90 108 92" stroke="#94A3B8" stroke-width="2.5" fill="none"/>
+              <!-- Red Blood Cell Droplet Character -->
+              <path d="M72 22C72 22 26 74 26 106C26 131.4 46.6 152 72 152C97.4 152 118 131.4 118 106C118 74 72 22 72 22Z" fill="#EF4444" stroke="#991B1B" stroke-width="3.5"/>
+              <path d="M48 88C43 96 42 108 46 118" stroke="#FCA5A5" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <!-- Cute Face -->
+              <circle cx="58" cy="102" r="5" fill="#1E293B"/>
+              <circle cx="86" cy="102" r="5" fill="#1E293B"/>
+              <circle cx="56" cy="100" r="1.8" fill="#FFFFFF"/>
+              <circle cx="84" cy="100" r="1.8" fill="#FFFFFF"/>
+              <path d="M64 114C67 119 77 119 80 114" stroke="#1E293B" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <!-- Arms & Legs -->
+              <path d="M27 104L14 96M117 104L130 96" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M58 152V166M86 152V166" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="space-y-3 text-slate-700 leading-relaxed text-sm sm:text-base">
+            <h3 class="font-nunito font-extrabold text-xl sm:text-2xl text-teal-deep">Apa itu anemia?</h3>
+            <p class="text-justify">
+              Anemia merupakan suatu kondisi dimana jumlah <strong class="text-slate-dark">sel darah merah atau kadar Hemoglobin (Hb) dalam darah lebih rendah dari normal</strong>. Kadar hemoglobin normal adalah lebih dari <strong class="text-teal-deep">11,5 g/dL</strong> (untuk usia 5 – 11 tahun), <strong class="text-teal-deep">≥12,0 g/dL</strong> (untuk usia 12 – 14 tahun, dan untuk perempuan tidak hamil usia ≥15 tahun), serta <strong class="text-teal-deep">≥13,0 g/dL</strong> (untuk laki-laki usia ≥15 tahun) yang dapat diketahui melalui pemeriksaan darah (<em>World Health Organization</em>). Hemoglobin terbentuk dari zat besi dan protein, merupakan salah satu komponen dalam sel darah merah yang berfungsi untuk mengikat oksigen dan mengantarkannya ke seluruh sel di dalam tubuh agar dapat menjalankan fungsinya dengan baik.
+            </p>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE FEATURE 2A: Kalkulator Cek Status Kadar Hemoglobin (WHO) -->
+        <div id="kalkulator-hb" class="bg-gradient-to-br from-peach-soft to-white rounded-3xl p-6 sm:p-8 shadow-card border-2 border-peach">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-crimson text-white text-xs font-bold mb-1.5">Alat Interaktif WHO</span>
+              <h3 class="font-nunito font-extrabold text-xl sm:text-2xl text-slate-dark">Kalkulator Cek Status Kadar Hemoglobin (Hb)</h3>
+            </div>
+            <span class="text-xs text-slate-500 font-medium">Berdasarkan Standar WHO</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <div>
+              <label for="hbAgeGroup" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Kelompok Usia</label>
+              <select id="hbAgeGroup" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-dark focus:outline-none focus:ring-2 focus:ring-teal-deep">
+                <option value="5-11">Usia 5 – 11 tahun</option>
+                <option value="12-14">Usia 12 – 14 tahun</option>
+                <option value="15+" selected>Usia ≥ 15 tahun (Remaja/Dewasa)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="hbGender" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Jenis Kelamin</label>
+              <select id="hbGender" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-dark focus:outline-none focus:ring-2 focus:ring-teal-deep">
+                <option value="P" selected>Perempuan (Tidak Hamil)</option>
+                <option value="L">Laki-laki</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="hbValueInput" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Kadar Hb Hasil Cek (g/dL)</label>
+              <div class="flex gap-2">
+                <input type="number" id="hbValueInput" step="0.1" min="3" max="22" placeholder="Contoh: 11.4" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-dark focus:outline-none focus:ring-2 focus:ring-teal-deep" />
+                <button onclick="calculateHbStatus()" class="px-5 py-3 rounded-xl bg-teal-deep hover:bg-teal-darker text-white font-bold text-sm transition-colors shrink-0 shadow">
+                  Cek Status
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Result Box -->
+          <div id="hbResultBox" class="hidden rounded-2xl p-5 border transition-all"></div>
+        </div>
+
+        <!-- Section 2: Berapa banyak remaja yang mengalami anemia? -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-slate-100 flex flex-col md:flex-row items-center gap-8">
+          <!-- Growth / Trend Chart SVG -->
+          <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-3xl bg-amber-50 p-4 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 180 180" class="w-full h-full">
+              <rect x="20" y="20" width="140" height="140" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="3"/>
+              <!-- Grid lines -->
+              <line x1="36" y1="136" x2="146" y2="136" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+              <line x1="36" y1="40" x2="36" y2="136" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+              <!-- Bars -->
+              <rect x="46" y="106" width="18" height="30" rx="4" fill="#38BDF8"/>
+              <rect x="72" y="88" width="18" height="48" rx="4" fill="#FACC15"/>
+              <rect x="98" y="68" width="18" height="68" rx="4" fill="#F97316"/>
+              <rect x="124" y="48" width="18" height="88" rx="4" fill="#D9383A"/>
+              <!-- Upward Trend Arrow -->
+              <path d="M44 96L74 74L100 54L134 32" stroke="#1E6288" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M122 30H136V44" stroke="#1E6288" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+          </div>
+
+          <div class="space-y-3 text-slate-700 leading-relaxed text-sm sm:text-base">
+            <h3 class="font-nunito font-extrabold text-xl sm:text-2xl text-teal-deep">Berapa banyak remaja yang mengalami anemia?</h3>
+            <p class="text-justify">
+              Prevalensi anemia pada perempuan usia 15–49 tahun secara global mencapai <strong class="text-slate-dark">30,7%</strong>. Sementara itu, pada kelompok <strong class="text-slate-dark">remaja putri usia 10–19 tahun</strong>, prevalensi anemia di Indonesia berada pada kisaran <strong class="text-crimson">25–30%</strong>. Berdasarkan laporan Kementerian Kesehatan tahun 2023, prevalensi anemia pada remaja usia 15–24 tahun tercatat sebesar <strong class="text-slate-dark">15,5%</strong>. Angka tersebut menunjukkan bahwa prevalensi anemia pada remaja putri lebih tinggi, yaitu sebesar <strong class="text-crimson">18%</strong>, dibandingkan dengan remaja putra yang memiliki prevalensi sebesar <strong class="text-teal-deep">14,4%</strong>. <strong class="text-slate-dark">Di Daerah Istimewa Yogyakarta (DIY), prevalensi anemia pada remaja putri tercatat cukup tinggi, yakni 23,92%.</strong> Secara rinci, kabupaten dengan angka tertinggi adalah <strong class="text-crimson">Kulon Progo (41,67%)</strong>, diikuti Kota Yogyakarta (29,51%), Bantul (28,30%), Sleman (17,57%), dan terendah di Gunungkidul (10,19%) menurut Dinas Kesehatan tahun 2023.
+            </p>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE FEATURE 2B: Grafik Interaktif Prevalensi Anemia Remaja -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-slate-200">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-teal-light text-teal-deep text-xs font-bold mb-1">Visualisasi Data SKI & Dinkes 2023</span>
+              <h3 class="font-nunito font-extrabold text-xl sm:text-2xl text-slate-dark">Grafik Interaktif Prevalensi Anemia Remaja</h3>
+            </div>
+            <!-- Tab Switcher -->
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 self-start">
+              <button id="chartTabNasional" onclick="switchPrevalenceChart('nasional')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-teal-deep text-white shadow transition-all">
+                Nasional (SKI 2023)
+              </button>
+              <button id="chartTabDIY" onclick="switchPrevalenceChart('diy')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-dark transition-all">
+                DIY per Kab/Kota (2023)
+              </button>
+            </div>
+          </div>
+
+          <div id="prevalenceChartContainer" class="space-y-4">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Academic Sources Block -->
+        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 text-center text-xs sm:text-sm text-slate-600 space-y-1">
+          <p class="font-bold text-slate-800">Sumber Referensi:</p>
+          <p>Modul Saku Pencegahan Anemia pada Ibu Hamil dan Remaja Putri.</p>
+          <p>Kemenkes, 2023a. Survei Kesehatan Indonesia (SKI).</p>
+          <p>Dinkes, 2023. Buku Data 2023. DIY.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 3: PENYEBAB (#penyebab)                                        -->
+    <!-- =================================================================== -->
+    <section id="page-penyebab" class="page-section">
+      <!-- Subheader -->
+      <div class="bg-white border-b border-slate-200 py-5 px-4 text-center">
+        <h2 class="font-nunito font-extrabold text-2xl sm:text-3xl text-slate-dark">Apa saja penyebab anemia?</h2>
+      </div>
+
+      <!-- Expandable Interactive Highlight Card -->
+      <div class="bg-slate-50 py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-slate-200">
+          <div class="flex flex-col sm:flex-row items-center gap-6">
+            <!-- Thinking Teenager SVG -->
+            <div class="w-32 h-32 rounded-2xl bg-indigo-50 p-3 flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 120 120" class="w-full h-full">
+                <circle cx="60" cy="64" r="44" fill="#EEF2FF"/>
+                <text x="48" y="24" fill="#1E6288" font-weight="800" font-size="22">?</text>
+                <!-- Lightbulb -->
+                <circle cx="92" cy="36" r="12" fill="#FEF08A" stroke="#F59E0B" stroke-width="2"/>
+                <rect x="88" y="47" width="8" height="5" rx="2" fill="#64748B"/>
+                <!-- Teen Girl -->
+                <circle cx="56" cy="54" r="16" fill="#F5C3A6"/>
+                <path d="M38 56C38 36 46 30 56 30C66 30 74 36 74 56" fill="#231F20"/>
+                <path d="M32 104C32 82 43 74 56 74C69 74 80 82 80 104H32Z" fill="#6366F1"/>
+                <path d="M68 88L62 66" stroke="#F5C3A6" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <div class="flex-1 text-center sm:text-left">
+              <h3 class="font-nunito font-extrabold text-lg sm:text-xl text-slate-dark">
+                Mengapa remaja putri lebih rentan terkena anemia dibandingkan dengan remaja putra?
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5">
+                Remaja putri memiliki kebutuhan zat besi lebih tinggi akibat faktor biologis dan kebiasaan makan sehari-hari.
+              </p>
+              <button onclick="toggleRentanDetail()" id="rentanToggleBtn" class="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-teal-deep text-white text-xs sm:text-sm font-bold hover:bg-teal-darker transition-colors">
+                <span>Lihat Penjelasan Lengkap</span>
+                <svg id="rentanArrow" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Expandable Detail -->
+          <div id="rentanDetailBox" class="hidden mt-6 pt-5 border-t border-slate-100 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+            <div class="bg-rose-50 p-4 rounded-2xl border border-rose-100">
+              <p class="font-bold text-crimson mb-1">1. Siklus Menstruasi Bulanan</p>
+              <p class="text-slate-700">Setiap bulan remaja putri kehilangan darah (sekitar 30–80 mL) saat menstruasi, sehingga cadangan zat besi tubuh terus berkurang jika tidak diganti.</p>
+            </div>
+            <div class="bg-amber-50 p-4 rounded-2xl border border-amber-100">
+              <p class="font-bold text-amber-800 mb-1">2. Percepatan Pertumbuhan (Growth Spurt)</p>
+              <p class="text-slate-700">Masa pubertas membutuhkan zat besi ekstra untuk pembentukan jaringan tubuh, peningkatan volume darah, dan perkembangan organ.</p>
+            </div>
+            <div class="bg-sky-50 p-4 rounded-2xl border border-sky-100">
+              <p class="font-bold text-teal-deep mb-1">3. Kebiasaan Diet & Citra Tubuh</p>
+              <p class="text-slate-700">Remaja putri sering membatasi makan demi menjaga bentuk tubuh atau melewatkan sarapan, sehingga asupan protein dan zat besi tidak terpenuhi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deep Teal (#1E6288) 2x3 Grid of 6 Interactive Cards -->
+      <div class="bg-teal-deep py-12 px-4 sm:px-6 lg:px-8 text-white">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center mb-8">
+            <p class="text-peach font-bold text-xs uppercase tracking-wider">6 Faktor Risiko Utama</p>
+            <h3 class="font-nunito font-extrabold text-2xl sm:text-3xl text-white mt-1">Klik Kartu untuk Melihat Solusi Pencegahan</h3>
+          </div>
+
+          <div id="penyebabGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Rendered by JS for interactive expand/collapse -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 4: TANDA DAN GEJALA (#gejala)                                  -->
+    <!-- =================================================================== -->
+    <section id="page-gejala" class="page-section">
+      <!-- Subheader -->
+      <div class="bg-white border-b border-slate-200 py-5 px-4 text-center">
+        <h2 class="font-nunito font-extrabold text-2xl sm:text-3xl text-slate-dark">Mari kenali tanda dan gejala anemia sejak dini!</h2>
+      </div>
+
+      <div class="bg-peach py-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto space-y-10">
+          <!-- 2 Interactive Video Edukasi Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Video Card 1 -->
+            <div onclick="openVideoModal('gejala1')" class="card-lift cursor-pointer bg-white rounded-3xl overflow-hidden shadow-soft border border-white group">
+              <div class="relative aspect-video bg-gradient-to-br from-teal-darker to-slate-800 flex flex-col items-center justify-center p-6 text-white text-center">
+                <span class="absolute top-3 left-3 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-[11px] font-semibold">Video Edukasi #1</span>
+                <div class="w-16 h-16 rounded-full bg-crimson flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform mb-3">
+                  <svg class="w-7 h-7 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+                <h3 class="font-nunito font-extrabold text-lg sm:text-xl leading-snug">Mengenal Gejala Anemia pada Remaja</h3>
+                <p class="text-xs text-peach mt-1">Klik untuk memutar video edukasi</p>
+              </div>
+            </div>
+
+            <!-- Video Card 2 -->
+            <div onclick="openVideoModal('gejala2')" class="card-lift cursor-pointer bg-white rounded-3xl overflow-hidden shadow-soft border border-white group">
+              <div class="relative aspect-video bg-gradient-to-br from-rose-700 to-crimson flex flex-col items-center justify-center p-6 text-white text-center">
+                <span class="absolute top-3 left-3 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-[11px] font-semibold">Ayo Sehat Kemenkes RI</span>
+                <div class="w-16 h-16 rounded-full bg-white text-crimson flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform mb-3">
+                  <svg class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+                <h3 class="font-nunito font-extrabold text-lg sm:text-xl leading-snug">Mengenal Gejala Anemia pada Remaja — Ayo Sehat Kemenkes</h3>
+                <p class="text-xs text-rose-100 mt-1">Klik untuk memutar video edukasi resmi</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Infographic: Gejala Anemia pada Remaja (5L & Gejala Berat) -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-white">
+            <div class="text-center mb-8">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-crimson-light text-crimson font-bold text-xs uppercase tracking-wider mb-2">Infografis Kesehatan Remaja</span>
+              <h3 class="font-nunito font-extrabold text-2xl sm:text-3xl text-slate-dark">Gejala Anemia pada Remaja</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">Klik setiap kartu gejala di bawah ini untuk mengetahui ciri-cirinya</p>
+            </div>
+
+            <!-- 5L Highlight Banner -->
+            <div class="bg-gradient-to-r from-crimson to-rose-600 rounded-2xl p-5 sm:p-6 text-white mb-6 shadow-md">
+              <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                <div class="w-16 h-16 rounded-2xl bg-white text-crimson font-nunito font-extrabold text-3xl flex items-center justify-center shrink-0 shadow">
+                  5L
+                </div>
+                <div>
+                  <h4 class="font-nunito font-extrabold text-xl sm:text-2xl">Lemah, Letih, Lesu, Lelah, dan Lunglai</h4>
+                  <p class="text-sm text-rose-100 mt-1">Sering disertai sakit kepala atau pusing akibat kurangnya pasokan oksigen ke otak dan jaringan otot.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Common Symptom Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+              <div class="bg-peach-soft rounded-2xl p-4 border border-peach text-center">
+                <div class="text-3xl mb-2">💫</div>
+                <h5 class="font-bold text-slate-dark text-sm">Mata Berkunang-kunang</h5>
+                <p class="text-xs text-slate-600 mt-1">Pandangan terasa gelap sesaat terutama saat bangkit dari duduk/jongkok.</p>
+              </div>
+              <div class="bg-peach-soft rounded-2xl p-4 border border-peach text-center">
+                <div class="text-3xl mb-2">🧠</div>
+                <h5 class="font-bold text-slate-dark text-sm">Sulit Berkonsentrasi</h5>
+                <p class="text-xs text-slate-600 mt-1">Susah fokus saat belajar di kelas, mudah lupa, dan cepat mengantuk.</p>
+              </div>
+              <div class="bg-peach-soft rounded-2xl p-4 border border-peach text-center">
+                <div class="text-3xl mb-2">📉</div>
+                <h5 class="font-bold text-slate-dark text-sm">Penurunan Produktivitas</h5>
+                <p class="text-xs text-slate-600 mt-1">Tubuh terasa tidak bertenaga untuk berolahraga maupun beraktivitas.</p>
+              </div>
+              <div class="bg-peach-soft rounded-2xl p-4 border border-peach text-center">
+                <div class="text-3xl mb-2">🪞</div>
+                <h5 class="font-bold text-slate-dark text-sm">Tampak Pucat (5P)</h5>
+                <p class="text-xs text-slate-600 mt-1">Kelopak mata bagian dalam, bibir, lidah, kulit, dan telapak tangan tampak pucat.</p>
+              </div>
+            </div>
+
+            <!-- Gejala Anemia Berat Alert Card -->
+            <div class="bg-rose-50 border-2 border-crimson/30 rounded-2xl p-5 sm:p-6">
+              <div class="flex items-start gap-3">
+                <span class="text-2xl shrink-0">🚨</span>
+                <div>
+                  <h4 class="font-nunito font-extrabold text-lg text-crimson">Waspada Gejala Anemia Berat</h4>
+                  <ul class="mt-2 space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc pl-5">
+                    <li>Kelopak mata bagian dalam, bibir, lidah, kulit, dan telapak tangan tampak sangat pucat.</li>
+                    <li>Kelelahan ekstrem yang berkepanjangan meski sudah beristirahat.</li>
+                    <li>Detak jantung terasa cepat/berdebar (takikardia), mengalami sesak napas, dan nyeri dada.</li>
+                    <li>Gangguan fungsi organ tubuh apabila tidak segera ditangani tenaga medis.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE FEATURE 4: Skrining Mandiri Gejala Anemia -->
+          <div id="skrining-gejala" class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-teal-deep">
+            <span class="inline-block px-3 py-1 rounded-full bg-teal-light text-teal-deep text-xs font-bold mb-2">Self-Assessment Interaktif</span>
+            <h3 class="font-nunito font-extrabold text-xl sm:text-2xl text-slate-dark">Skrining Mandiri Gejala Anemia</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-5">
+              Centang gejala atau kebiasaan yang kamu alami dalam <strong>2 minggu terakhir</strong> untuk melihat tingkat kewaspadaan anemia:
+            </p>
+
+            <div id="screeningChecklist" class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+              <!-- Rendered by JS -->
+            </div>
+
+            <div id="screeningResultBox" class="rounded-2xl p-5 bg-slate-50 border border-slate-200 transition-all">
+              <p class="text-sm font-semibold text-slate-700">Pilih gejala di atas untuk melihat hasil skrining mandirimu secara langsung.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 5: DAMPAK (#dampak)                                            -->
+    <!-- =================================================================== -->
+    <section id="page-dampak" class="page-section">
+      <!-- Subheader -->
+      <div class="bg-white border-b border-slate-200 py-5 px-4 text-center">
+        <h2 class="font-nunito font-extrabold text-2xl sm:text-3xl text-slate-dark">Apakah anemia mempunyai dampak serius?</h2>
+      </div>
+
+      <div class="bg-peach py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-white">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Left Side: Dynamic Illustration + Carousel Controls -->
+            <div class="lg:col-span-5 flex flex-col items-center">
+              <div id="dampakIllustrationBox" class="w-60 h-60 sm:w-64 sm:h-64 rounded-3xl bg-peach-soft border-2 border-peach p-5 flex items-center justify-center shadow-inner transition-all">
+                <!-- Dynamic SVG injected by JS -->
+              </div>
+
+              <!-- Carousel Controls & Dots -->
+              <div class="flex items-center gap-4 mt-5">
+                <button onclick="changeDampakSlide(-1)" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-teal-deep hover:text-white text-slate-dark flex items-center justify-center font-bold transition-colors" aria-label="Dampak Sebelumnya">
+                  ←
+                </button>
+                <div id="dampakDots" class="flex items-center gap-2">
+                  <!-- Dots rendered by JS -->
+                </div>
+                <button onclick="changeDampakSlide(1)" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-teal-deep hover:text-white text-slate-dark flex items-center justify-center font-bold transition-colors" aria-label="Dampak Berikutnya">
+                  →
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Side: Numbered Interactive List + Relatable Scenario -->
+            <div class="lg:col-span-7 space-y-4">
+              <p class="font-nunito font-extrabold text-lg sm:text-xl text-teal-deep">
+                Anemia pada remaja akan berdampak pada:
+              </p>
+
+              <div id="dampakListContainer" class="space-y-3">
+                <!-- 4 Interactive Items rendered by JS -->
+              </div>
+
+              <!-- Relatable Teenage Real-Life Scenario Box -->
+              <div id="dampakScenarioBox" class="mt-5 bg-teal-light/70 rounded-2xl p-4 sm:p-5 border border-teal-deep/20">
+                <!-- Dynamic scenario text injected by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 6: PENCEGAHAN (#pencegahan)                                    -->
+    <!-- =================================================================== -->
+    <section id="page-pencegahan" class="page-section">
+      <!-- Subheader -->
+      <div class="bg-white border-b border-slate-200 py-5 px-4 text-center">
+        <h2 class="font-nunito font-extrabold text-2xl sm:text-3xl text-slate-dark">Bagaimana cara pencegahan anemia?</h2>
+      </div>
+
+      <!-- Peach Interactive Video Banner -->
+      <div class="bg-peach py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-white flex flex-col sm:flex-row items-center gap-6">
+          <button onclick="openVideoModal('pencegahan')" class="w-36 h-36 rounded-2xl bg-rose-50 hover:bg-rose-100 border-2 border-crimson/20 flex items-center justify-center shrink-0 group transition-all cursor-pointer">
+            <!-- Clapperboard / Video Play SVG -->
+            <svg viewBox="0 0 120 120" class="w-24 h-24 group-hover:scale-105 transition-transform">
+              <rect x="20" y="42" width="80" height="58" rx="10" fill="#E11D48" stroke="#1E293B" stroke-width="4"/>
+              <path d="M20 42L96 24L100 38L24 56L20 42Z" fill="#FACC15" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+              <line x1="38" y1="38" x2="46" y2="50" stroke="#1E293B" stroke-width="4"/>
+              <line x1="62" y1="32" x2="70" y2="44" stroke="#1E293B" stroke-width="4"/>
+              <polygon points="52,58 52,84 74,71" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div class="text-center sm:text-left">
+            <span class="inline-block px-3 py-1 rounded-full bg-peach-soft text-crimson font-bold text-xs mb-1.5">Aksi Nyata Remaja</span>
+            <h3 class="font-nunito font-extrabold text-xl sm:text-2xl text-slate-dark">Perilaku Nyata Pencegahan Anemia</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              (Klik gambar untuk melihat video pencegahan anemia dan langkah praktis yang bisa diterapkan remaja setiap hari)
+            </p>
+            <button onclick="openVideoModal('pencegahan')" class="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-crimson text-white text-xs sm:text-sm font-bold hover:bg-rose-700 transition-colors shadow">
+              <span>▶ Putar Video Pencegahan</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Interactive Prevention Pillars -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <!-- Pillar Switcher Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-3xl mx-auto mb-10">
+          <button id="pillarBtnGizi" onclick="switchPreventionPillar('gizi')" class="rounded-3xl p-5 border-2 border-teal-deep bg-teal-light/60 text-center flex flex-col items-center transition-all shadow-sm">
+            <!-- Isi Piringku Mini SVG -->
+            <svg viewBox="0 0 100 100" class="w-20 h-20 mb-2">
+              <circle cx="50" cy="50" r="44" fill="#65A30D" stroke="#FFFFFF" stroke-width="3"/>
+              <path d="M50 6A44 44 0 0 1 94 50H50Z" fill="#EF4444"/>
+              <path d="M94 50A44 44 0 0 1 50 94V50Z" fill="#22C55E"/>
+              <path d="M50 94A44 44 0 0 1 6 50H50Z" fill="#FACC15"/>
+              <path d="M6 50A44 44 0 0 1 50 6V50Z" fill="#38BDF8"/>
+            </svg>
+            <span class="font-nunito font-extrabold text-base sm:text-lg text-slate-dark">Konsumsi Makanan Bergizi Seimbang</span>
+            <span class="text-xs text-teal-deep font-semibold mt-1">Klik untuk eksplorasi Isi Piringku</span>
+          </button>
+
+          <button id="pillarBtnTtd" onclick="switchPreventionPillar('ttd')" class="rounded-3xl p-5 border-2 border-slate-200 bg-white hover:border-crimson/50 text-center flex flex-col items-center transition-all">
+            <!-- TTD Blister Pack Mini SVG -->
+            <svg viewBox="0 0 100 100" class="w-20 h-20 mb-2">
+              <g transform="rotate(-15 50 50)">
+                <rect x="24" y="12" width="52" height="76" rx="8" fill="#E2E8F0" stroke="#475569" stroke-width="3"/>
+                <circle cx="39" cy="28" r="6" fill="#EC4899"/>
+                <circle cx="61" cy="28" r="6" fill="#EC4899"/>
+                <circle cx="39" cy="44" r="6" fill="#EC4899"/>
+                <circle cx="61" cy="44" r="6" fill="#EC4899"/>
+                <circle cx="39" cy="60" r="6" fill="#EC4899"/>
+                <circle cx="61" cy="60" r="6" fill="#EC4899"/>
+                <circle cx="39" cy="76" r="6" fill="#EC4899"/>
+                <circle cx="61" cy="76" r="6" fill="#EC4899"/>
+              </g>
+            </svg>
+            <span class="font-nunito font-extrabold text-base sm:text-lg text-slate-dark">Konsumsi Tablet Tambah Darah (TTD)</span>
+            <span class="text-xs text-slate-500 font-semibold mt-1">Klik untuk panduan & tracker TTD</span>
+          </button>
+        </div>
+
+        <!-- PILLAR 1 CONTENT: Konsumsi Makanan Bergizi Seimbang (Interactive Isi Piringku) -->
+        <div id="pillarContentGizi" class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-slate-200 space-y-8">
+          <div class="text-center max-w-2xl mx-auto">
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-1">Pilar 1 Pencegahan Anemia</span>
+            <h3 class="font-nunito font-extrabold text-2xl sm:text-3xl text-slate-dark">Panduan Interaktif "Isi Piringku"</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Klik salah satu bagian pada piring di bawah ini untuk melihat daftar bahan makanan penambah darah!</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Interactive SVG Plate -->
+            <div class="lg:col-span-5 flex flex-col items-center">
+              <svg viewBox="0 0 320 320" class="w-64 h-64 sm:w-72 sm:h-72 drop-shadow-md">
+                <circle cx="160" cy="160" r="152" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="4"/>
+                <!-- Top-Left: Lauk Pauk (1/6 plate -> 60 deg) -->
+                <path onclick="selectPlateSegment('lauk')" class="cursor-pointer hover:opacity-90 transition-opacity" d="M160 160 L160 18 A142 142 0 0 0 37 89 Z" fill="#EF4444" stroke="#FFFFFF" stroke-width="4"/>
+                <!-- Bottom-Left: Makanan Pokok (2/6 plate -> 120 deg) -->
+                <path onclick="selectPlateSegment('pokok')" class="cursor-pointer hover:opacity-90 transition-opacity" d="M160 160 L37 89 A142 142 0 0 0 160 302 Z" fill="#F59E0B" stroke="#FFFFFF" stroke-width="4"/>
+                <!-- Top-Right: Buah-Buahan (1/6 plate -> 60 deg) -->
+                <path onclick="selectPlateSegment('buah')" class="cursor-pointer hover:opacity-90 transition-opacity" d="M160 160 L283 89 A142 142 0 0 0 160 18 Z" fill="#EC4899" stroke="#FFFFFF" stroke-width="4"/>
+                <!-- Bottom-Right: Sayuran (2/6 plate -> 120 deg) -->
+                <path onclick="selectPlateSegment('sayur')" class="cursor-pointer hover:opacity-90 transition-opacity" d="M160 160 L160 302 A142 142 0 0 0 283 89 Z" fill="#16A34A" stroke="#FFFFFF" stroke-width="4"/>
+
+                <!-- Segment Labels -->
+                <text x="116" y="72" fill="#FFFFFF" font-weight="800" font-size="12" text-anchor="middle" class="pointer-events-none">LAUK</text>
+                <text x="116" y="86" fill="#FFFFFF" font-weight="800" font-size="12" text-anchor="middle" class="pointer-events-none">PAUK</text>
+
+                <text x="204" y="72" fill="#FFFFFF" font-weight="800" font-size="12" text-anchor="middle" class="pointer-events-none">BUAH</text>
+                <text x="204" y="86" fill="#FFFFFF" font-weight="800" font-size="12" text-anchor="middle" class="pointer-events-none">BUAHAN</text>
+
+                <text x="86" y="190" fill="#FFFFFF" font-weight="800" font-size="13" text-anchor="middle" class="pointer-events-none">MAKANAN</text>
+                <text x="86" y="206" fill="#FFFFFF" font-weight="800" font-size="13" text-anchor="middle" class="pointer-events-none">POKOK</text>
+
+                <text x="234" y="196" fill="#FFFFFF" font-weight="800" font-size="13" text-anchor="middle" class="pointer-events-none">SAYURAN</text>
+
+                <!-- Center Circle -->
+                <circle cx="160" cy="160" r="34" fill="#FFFFFF" stroke="#1E6288" stroke-width="3"/>
+                <text x="160" y="157" fill="#1E6288" font-weight="800" font-size="11" text-anchor="middle">ISI</text>
+                <text x="160" y="171" fill="#1E6288" font-weight="800" font-size="10" text-anchor="middle">PIRINGKU</text>
+              </svg>
+            </div>
+
+            <!-- Dynamic Plate Segment Detail -->
+            <div class="lg:col-span-7 space-y-5">
+              <div id="plateDetailCard" class="rounded-2xl p-6 bg-rose-50 border-2 border-rose-200">
+                <!-- Rendered by JS -->
+              </div>
+
+              <!-- Enhancer vs Inhibitor Comparison -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-emerald-50 rounded-2xl p-4 border border-emerald-200">
+                  <h4 class="font-bold text-emerald-800 text-sm flex items-center gap-1.5">
+                    <span>✅ Pendukung Penyerapan (Enhancer)</span>
+                  </h4>
+                  <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+                    Konsumsi makanan tinggi <strong>Vitamin C</strong> (jeruk, jambu biji, pepaya, tomat, brokoli) bersamaan dengan makanan kaya zat besi agar penyerapan zat besi meningkat optimal.
+                  </p>
+                </div>
+                <div class="bg-amber-50 rounded-2xl p-4 border border-amber-200">
+                  <h4 class="font-bold text-amber-900 text-sm flex items-center gap-1.5">
+                    <span>⚠️ Penghambat Penyerapan (Inhibitor)</span>
+                  </h4>
+                  <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+                    Hindari minum <strong>teh, kopi, atau susu</strong> bersamaan atau tepat setelah makan karena tanin, kafein, dan kalsium dapat menghambat penyerapan zat besi hingga <strong>60–90%</strong>. Beri jeda minimal 2 jam.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PILLAR 2 CONTENT: Konsumsi Tablet Tambah Darah (TTD) -->
+        <div id="pillarContentTtd" class="hidden bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-slate-200 space-y-8">
+          <div class="text-center max-w-2xl mx-auto">
+            <span class="inline-block px-3 py-1 rounded-full bg-crimson-light text-crimson text-xs font-bold mb-1">Pilar 2 Pencegahan Anemia</span>
+            <h3 class="font-nunito font-extrabold text-2xl sm:text-3xl text-slate-dark">Panduan & Simulasi Minum Tablet Tambah Darah (TTD)</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Program pemerintah memberikan TTD gratis di sekolah (UKS) dan Puskesmas untuk mencegah anemia remaja putri.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Dosage & Rules -->
+            <div class="bg-peach-soft rounded-2xl p-6 border border-peach space-y-4">
+              <h4 class="font-nunito font-extrabold text-lg text-slate-dark">Aturan Minum TTD yang Benar</h4>
+              <ul class="space-y-3 text-xs sm:text-sm text-slate-700">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-crimson text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <span><strong>Dosis Remaja Putri:</strong> Minum <strong>1 tablet setiap minggu</strong> pada hari yang sama secara rutin sepanjang tahun (52 tablet/tahun), serta <strong>1 tablet setiap hari selama masa menstruasi</strong>.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-teal-deep text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <span><strong>Minum dengan Air Putih / Jus Jeruk:</strong> Vitamin C membantu penyerapan zat besi dalam TTD jauh lebih efektif.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-teal-deep text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                  <span><strong>Hindari Teh, Kopi, & Susu:</strong> Jangan diminum bersamaan dengan teh, kopi, atau susu karena menghambat penyerapan zat besi.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-teal-deep text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                  <span><strong>Tips Anti Mual:</strong> Minum setelah makan atau pada malam hari menjelang tidur. Jika feses berwarna kehitaman, hal itu <strong>normal</strong> dan tidak berbahaya.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Interactive 4-Week TTD Tracker Demo -->
+            <div class="bg-teal-light/60 rounded-2xl p-6 border border-teal-deep/20 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <h4 class="font-nunito font-extrabold text-lg text-teal-darker">Simulasi Kartu Kontrol TTD (1 Bulan)</h4>
+                  <span id="ttdProgressText" class="text-xs font-extrabold bg-teal-deep text-white px-2.5 py-1 rounded-full">0 / 4 Minggu</span>
+                </div>
+                <p class="text-xs text-slate-600 mb-4">Klik tombol minggu di bawah untuk menandai kepatuhan minum TTD rutin (misal: setiap hari Jumat):</p>
+
+                <div id="ttdWeekButtons" class="grid grid-cols-2 gap-3 mb-4">
+                  <!-- Rendered by JS -->
+                </div>
+              </div>
+
+              <div id="ttdFeedbackBox" class="bg-white rounded-xl p-4 border border-slate-200 text-xs sm:text-sm text-slate-700">
+                Yuk mulai centang jadwal minum TTD mingguanmu untuk menjaga kadar Hb tetap normal!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 7: MODUL ANEMIA (#modul)                                       -->
+    <!-- =================================================================== -->
+    <section id="page-modul" class="page-section">
+      <!-- Subheader -->
+      <div class="bg-white border-b border-slate-200 py-5 px-4 text-center">
+        <h2 class="font-nunito font-extrabold text-2xl sm:text-3xl text-slate-dark">Yuk pelajari anemia lebih lanjut!</h2>
+      </div>
+
+      <!-- Card 1 (Deep Teal #1E6288): Modul Pencegahan Anemia Remaja (BKKBN) -->
+      <div class="bg-teal-deep py-10 sm:py-12 px-4 sm:px-6 lg:px-8 text-white">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-8">
+          <!-- Custom Cover SVG for BKKBN Module -->
+          <div onclick="openExternalResource('modulBkkbnUrl')" class="cursor-pointer w-56 sm:w-64 shrink-0 rounded-2xl bg-white text-slate-dark p-4 shadow-2xl border-4 border-sky-200 card-lift">
+            <div class="flex items-center justify-between text-[10px] font-bold text-teal-deep border-b border-slate-200 pb-2 mb-3">
+              <span>BKKBN / Kemendukbangga</span>
+              <span>2023</span>
+            </div>
+            <div class="bg-sky-50 rounded-xl p-3 text-center mb-3">
+              <h4 class="font-nunito font-extrabold text-sm text-teal-darker leading-tight">
+                Modul Edukasi dan Aksi Remaja untuk Gizi dan Pencegahan Anemia
+              </h4>
+            </div>
+            <div class="h-28 rounded-xl bg-gradient-to-br from-teal-deep to-sky-600 flex flex-col items-center justify-center text-white p-3 text-center">
+              <span class="text-2xl mb-1">📘</span>
+              <span class="text-[11px] font-bold">Panduan Fasilitator & Aksi Remaja</span>
+            </div>
+            <p class="text-[9px] text-center text-slate-500 mt-3 leading-tight">
+              Direktorat Bina Ketahanan Remaja, BKKBN bekerja sama dengan GenRe Indonesia & Rise Foundation
+            </p>
+          </div>
+
+          <div class="space-y-4 text-center md:text-left">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-peach text-xs font-bold">Referensi Utama #1</span>
+            <h3 class="font-nunito font-extrabold text-2xl sm:text-3xl text-white">Modul Pencegahan Anemia Remaja</h3>
+            <p class="text-xs sm:text-sm text-sky-100 leading-relaxed text-justify">
+              Modul Edukasi dan Aksi Remaja untuk Gizi dan Pencegahan Anemia ini merupakan panduan edukasi yang diterbitkan oleh BKKBN atau sekarang dikenal dengan Kemendukbangga, yang diadaptasi dari <em>Global Alliance for Improved Nutrition (GAIN)</em>, yaitu yayasan yang berbasis di Swiss, dibentuk pada sidang umum PBB tahun 2002 dengan visi dunia tanpa masalah gizi. Untuk membantu remaja memahami pentingnya gizi dan pencegahan anemia, modul ini tidak hanya memberikan pengetahuan, tetapi juga mendorong remaja untuk berpikir kritis terhadap makanan yang dikonsumsi serta menerapkan perilaku hidup sehat. Modul ini mengintegrasikan materi gizi, pengetahuan mengenai anemia, serta pencegahan anemia dalam kehidupan sehari-hari remaja.
+            </p>
+            <p class="text-xs sm:text-sm text-sky-100 leading-relaxed text-justify">
+              Tidak hanya berfokus pada teori, modul ini juga menekankan pendekatan aksi remaja, yaitu mendorong partisipasi aktif melalui kegiatan edukasi, diskusi, kampanye, dan perubahan perilaku sehat. Pemanfaatan modul ini diharapkan dapat membentuk remaja yang lebih sadar gizi, peduli kesehatan, serta mampu menjadi agen perubahan dalam pencegahan anemia di lingkungan sekitarnya.
+            </p>
+
+            <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-3">
+              <button onclick="openModuleSummaryModal('bkkbn')" class="px-5 py-3 rounded-xl bg-white text-teal-darker font-bold text-xs sm:text-sm hover:bg-peach transition-colors shadow">
+                📖 Lihat Ringkasan Materi
+              </button>
+              <button onclick="openExternalResource('modulBkkbnUrl')" class="px-5 py-3 rounded-xl bg-peach text-slate-dark font-bold text-xs sm:text-sm hover:bg-white transition-colors shadow">
+                📥 Buka / Unduh Modul PDF
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 (Clean White): Buku Saku Pencegahan Anemia Ibu Hamil dan Remaja Putri (Kemenkes RI) -->
+      <div class="bg-white py-10 sm:py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-8">
+          <!-- Custom Cover SVG for Kemenkes Buku Saku -->
+          <div onclick="openExternalResource('bukuSakuKemenkesUrl')" class="cursor-pointer w-56 sm:w-64 shrink-0 rounded-2xl bg-rose-500 text-white p-4 shadow-2xl border-4 border-rose-200 card-lift">
+            <div class="flex items-center justify-between text-[10px] font-bold text-rose-100 border-b border-white/20 pb-2 mb-3">
+              <span>Kemenkes RI</span>
+              <span>2023</span>
+            </div>
+            <div class="text-center mb-3">
+              <h4 class="font-nunito font-extrabold text-sm text-white leading-tight uppercase">
+                Buku Saku Pencegahan Anemia pada Ibu Hamil dan Remaja Putri
+              </h4>
+            </div>
+            <div class="h-28 rounded-xl bg-white/95 flex flex-col items-center justify-center text-slate-dark p-3 text-center">
+              <span class="text-2xl mb-1">📕</span>
+              <span class="text-[11px] font-bold text-crimson">Media Edukasi Praktis Remaja Putri</span>
+            </div>
+            <p class="text-[10px] text-center text-rose-100 font-bold mt-3 tracking-wide">
+              KEMENTERIAN KESEHATAN RI • TAHUN 2023
+            </p>
+          </div>
+
+          <div class="space-y-4 text-center md:text-left">
+            <span class="inline-block px-3 py-1 rounded-full bg-crimson-light text-crimson text-xs font-bold">Referensi Utama #2</span>
+            <h3 class="font-nunito font-extrabold text-2xl sm:text-3xl text-slate-dark">Buku Saku Pencegahan Anemia Ibu Hamil dan Remaja Putri</h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed text-justify">
+              Buku Saku Pencegahan Anemia merupakan media edukasi yang disusun oleh Kementerian Kesehatan RI untuk membantu remaja putri dan ibu hamil memahami anemia secara komprehensif. Buku ini berisi informasi terkait anemia, penyebab, gejala, dampak, serta upaya penanggulangannya, terutama dalam meningkatkan kepatuhan konsumsi Tablet Tambah Darah (TTD) dengan penyampaian dan bahasa yang mudah dipahami serta mudah diimplementasikan dalam kehidupan sehari-hari.
+            </p>
+
+            <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-3">
+              <button onclick="openModuleSummaryModal('kemenkes')" class="px-5 py-3 rounded-xl bg-teal-deep text-white font-bold text-xs sm:text-sm hover:bg-teal-darker transition-colors shadow">
+                📖 Lihat Ringkasan Materi
+              </button>
+              <button onclick="openExternalResource('bukuSakuKemenkesUrl')" class="px-5 py-3 rounded-xl bg-crimson text-white font-bold text-xs sm:text-sm hover:bg-rose-700 transition-colors shadow">
+                📥 Buka / Unduh Buku Saku PDF
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 8: KUIS DAN GAME (#kuis)                                       -->
+    <!-- =================================================================== -->
+    <section id="page-kuis" class="page-section">
+      <!-- Deep Teal Header -->
+      <div class="bg-teal-deep py-6 px-4 text-center text-white">
+        <h2 class="font-nunito font-extrabold text-2xl sm:text-3xl">Mari kita bermain!</h2>
+        <p class="text-xs sm:text-sm text-peach mt-1">Uji pemahamanmu mengenai anemia melalui Kuis Evaluasi dan Game Mitos vs Fakta</p>
+      </div>
+
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+        <!-- Optional Respondent Data Form for Skripsi Research -->
+        <div class="bg-peach-soft rounded-3xl p-6 border border-peach shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-teal-deep text-white text-[11px] font-bold">Data Responden Penelitian (Opsional)</span>
+              <h3 class="font-nunito font-extrabold text-lg text-slate-dark mt-1">Identitas Peserta Kuis / Game</h3>
+            </div>
+            <button onclick="exportRecordsToCSV()" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-teal-deep border border-teal-deep/30 text-xs font-bold transition-colors flex items-center gap-1.5 shadow-sm">
+              <span>📊 Unduh Rekap Nilai (CSV)</span>
+              <span id="savedRecordsCount" class="bg-teal-deep text-white px-2 py-0.5 rounded-full text-[10px]">0</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="respName" class="block text-xs font-bold text-slate-700 mb-1">Nama / Inisial Responden</label>
+              <input type="text" id="respName" placeholder="Contoh: Aisyah R." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-teal-deep" />
+            </div>
+            <div>
+              <label for="respSchool" class="block text-xs font-bold text-slate-700 mb-1">Asal Sekolah / Kelas</label>
+              <input type="text" id="respSchool" placeholder="Contoh: SMA N 1 Sleman / XI IPA" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-teal-deep" />
+            </div>
+            <div>
+              <label for="respTestType" class="block text-xs font-bold text-slate-700 mb-1">Jenis Evaluasi</label>
+              <select id="respTestType" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-teal-deep">
+                <option value="Pre-Test">Pre-Test (Sebelum Edukasi)</option>
+                <option value="Post-Test" selected>Post-Test (Sesudah Edukasi)</option>
+                <option value="Latihan Umum">Latihan Mandiri Umum</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game Selection Cards (Quiz Laptop & True/False Paddles) -->
+        <div id="gameSelectorGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+          <!-- Game 1 Card: Kuis Pilihan Ganda -->
+          <button onclick="startQuizGame()" class="card-lift bg-white rounded-3xl p-6 text-center shadow-soft border-2 border-sky-200 hover:border-teal-deep flex flex-col items-center group">
+            <div class="w-40 h-40 rounded-2xl bg-sky-500 p-4 flex items-center justify-center mb-4 shadow-md group-hover:scale-105 transition-transform">
+              <!-- Quiz Laptop SVG -->
+              <svg viewBox="0 0 140 140" class="w-full h-full">
+                <text x="42" y="26" fill="#FFFFFF" font-weight="800" font-size="14">?</text>
+                <text x="68" y="20" fill="#FFFFFF" font-weight="800" font-size="18">?</text>
+                <text x="95" y="28" fill="#FFFFFF" font-weight="800" font-size="14">?</text>
+                <!-- Laptop Screen -->
+                <rect x="26" y="34" width="88" height="58" rx="6" fill="#1E293B" stroke="#E2E8F0" stroke-width="3"/>
+                <rect x="33" y="41" width="74" height="44" rx="3" fill="#0284C7"/>
+                <text x="70" y="60" fill="#FFFFFF" font-weight="800" font-size="15" text-anchor="middle">QUIZ</text>
+                <rect x="42" y="68" width="24" height="5" rx="2" fill="#FACC15"/>
+                <rect x="74" y="68" width="24" height="5" rx="2" fill="#38BDF8"/>
+                <rect x="42" y="76" width="24" height="5" rx="2" fill="#4ADE80"/>
+                <rect x="74" y="76" width="24" height="5" rx="2" fill="#F87171"/>
+                <!-- Laptop Base -->
+                <polygon points="16,92 124,92 132,106 8,106" fill="#E2E8F0"/>
+                <rect x="56" y="95" width="28" height="4" rx="2" fill="#94A3B8"/>
+              </svg>
+            </div>
+            <h3 class="font-nunito font-extrabold text-xl text-slate-dark">Kuis Pilihan Ganda</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">10 Soal Evaluasi Komprehensif + Pembahasan & Skor Akhir</p>
+            <span class="mt-4 px-5 py-2 rounded-xl bg-teal-deep text-white text-xs font-bold group-hover:bg-teal-darker">Mulai Kuis →</span>
+          </button>
+
+          <!-- Game 2 Card: Game Mitos vs Fakta -->
+          <button onclick="startMythGame()" class="card-lift bg-white rounded-3xl p-6 text-center shadow-soft border-2 border-amber-200 hover:border-crimson flex flex-col items-center group">
+            <div class="w-40 h-40 rounded-2xl bg-amber-50 p-4 flex items-center justify-center mb-4 shadow-md group-hover:scale-105 transition-transform">
+              <!-- Red X & Green Check Paddles SVG -->
+              <svg viewBox="0 0 140 140" class="w-full h-full">
+                <!-- Left Paddle (Red X) -->
+                <rect x="38" y="84" width="10" height="40" rx="4" fill="#D97706"/>
+                <circle cx="43" cy="56" r="28" fill="#DC2626" stroke="#FFFFFF" stroke-width="4"/>
+                <path d="M33 46L53 66M53 46L33 66" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+
+                <!-- Right Paddle (Green Check) -->
+                <rect x="92" y="84" width="10" height="40" rx="4" fill="#D97706"/>
+                <circle cx="97" cy="56" r="28" fill="#16A34A" stroke="#FFFFFF" stroke-width="4"/>
+                <path d="M85 56L93 64L110 47" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+            </div>
+            <h3 class="font-nunito font-extrabold text-xl text-slate-dark">Game Mitos vs Fakta</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">10 Pernyataan Cepat (Benar ✓ / Salah ✕) + Streak & Lencana</p>
+            <span class="mt-4 px-5 py-2 rounded-xl bg-crimson text-white text-xs font-bold group-hover:bg-rose-700">Mainkan Game →</span>
+          </button>
+        </div>
+
+        <p id="gameInstructionFooter" class="text-center font-nunito font-extrabold text-sm sm:text-base text-slate-dark">
+          Tekan gambar di atas untuk mulai permainan!
+        </p>
+
+        <!-- ACTIVE GAME ARENA CONTAINER -->
+        <div id="activeGameArena" class="hidden bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-teal-deep">
+          <!-- Rendered dynamically by JS for either Quiz or Myth vs Fact -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- ACADEMIC FOOTER                                                       -->
+  <!-- ===================================================================== -->
+  <footer class="bg-slate-900 text-slate-300 pt-12 pb-8 px-4 sm:px-6 lg:px-8 border-t-4 border-peach mt-auto">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-800">
+        <!-- Brand Info -->
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-crimson flex items-center justify-center text-white font-extrabold border border-peach">🩸</div>
+            <div>
+              <h4 class="font-nunito font-extrabold text-lg text-white leading-none">PINTERAMIA</h4>
+              <p class="text-xs text-peach mt-0.5">Pusat Interaktif Remaja Anti Anemia</p>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Media edukasi kesehatan digital berbasis web yang dirancang untuk meningkatkan pengetahuan, sikap, dan perilaku pencegahan anemia pada remaja putri maupun putra.
+          </p>
+          <button onclick="openConfigModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-peach border border-slate-700 transition-colors">
+            <span>⚙️ Pengaturan Link Video & PDF (Peneliti)</span>
+          </button>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3 space-y-2">
+          <h5 class="font-nunito font-extrabold text-sm text-white uppercase tracking-wider">Navigasi Halaman</h5>
+          <ul class="space-y-1.5 text-xs sm:text-sm">
+            <li><button onclick="navigateTo('home')" class="hover:text-peach transition-colors">Home</button></li>
+            <li><button onclick="navigateTo('pengertian')" class="hover:text-peach transition-colors">Pengertian & Cek Hb</button></li>
+            <li><button onclick="navigateTo('penyebab')" class="hover:text-peach transition-colors">Penyebab Anemia</button></li>
+            <li><button onclick="navigateTo('gejala')" class="hover:text-peach transition-colors">Tanda dan Gejala</button></li>
+            <li><button onclick="navigateTo('dampak')" class="hover:text-peach transition-colors">Dampak Anemia</button></li>
+            <li><button onclick="navigateTo('pencegahan')" class="hover:text-peach transition-colors">Pencegahan (Isi Piringku & TTD)</button></li>
+            <li><button onclick="navigateTo('modul')" class="hover:text-peach transition-colors">Modul & Buku Saku</button></li>
+            <li><button onclick="navigateTo('kuis')" class="hover:text-peach transition-colors">Kuis & Game Interaktif</button></li>
+          </ul>
+        </div>
+
+        <!-- Academic References -->
+        <div class="md:col-span-4 space-y-2">
+          <h5 class="font-nunito font-extrabold text-sm text-white uppercase tracking-wider">Rujukan Ilmiah</h5>
+          <ul class="space-y-1.5 text-xs text-slate-400 leading-relaxed">
+            <li>• World Health Organization (WHO) — Haemoglobin concentrations for the diagnosis of anaemia.</li>
+            <li>• Kementerian Kesehatan RI (2023a) — Survei Kesehatan Indonesia (SKI).</li>
+            <li>• Kementerian Kesehatan RI (2023) — Buku Saku Pencegahan Anemia pada Ibu Hamil dan Remaja Putri.</li>
+            <li>• Dinas Kesehatan DIY (2023) — Buku Data Kesehatan DIY Tahun 2023.</li>
+            <li>• BKKBN / Kemendukbangga (2023) — Modul Edukasi dan Aksi Remaja untuk Gizi dan Pencegahan Anemia.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <p>© 2026 PINTERAMIA — Pusat Interaktif Remaja Anti Anemia. Dikembangkan untuk Publikasi Edukasi Kesehatan & Penelitian Skripsi.</p>
+        <p>Sehat Tanpa Anemia, Remaja Berprestasi!</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS (VIDEO PLAYER, MODULE SUMMARY, PUBLISH CONFIG)                 -->
+  <!-- ===================================================================== -->
+
+  <!-- Video Player Modal -->
+  <div id="videoModal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl animate-[fadeSlideUp_0.25s_ease-out]">
+      <div class="bg-teal-darker text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <span id="videoModalSource" class="text-[11px] text-peach font-bold uppercase tracking-wider">Video Edukasi</span>
+          <h3 id="videoModalTitle" class="font-nunito font-extrabold text-base sm:text-lg">Judul Video</h3>
+        </div>
+        <button onclick="closeVideoModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/25 flex items-center justify-center font-bold text-lg">✕</button>
+      </div>
+      <div class="aspect-video bg-black">
+        <iframe id="videoModalIframe" class="w-full h-full" src="" title="Video Edukasi Anemia" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="p-4 bg-slate-50 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+        <span class="text-slate-600">Video tidak muncul? Buka langsung melalui YouTube atau atur link di Pengaturan Peneliti.</span>
+        <a id="videoModalExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-crimson text-white font-bold hover:bg-rose-700 transition-colors shrink-0">
+          Buka di YouTube ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Module Summary Modal -->
+  <div id="moduleSummaryModal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="bg-teal-deep text-white px-6 py-4 flex items-center justify-between shrink-0">
+        <h3 id="moduleSummaryTitle" class="font-nunito font-extrabold text-lg">Ringkasan Materi Modul</h3>
+        <button onclick="closeModuleSummaryModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/25 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div id="moduleSummaryBody" class="p-6 overflow-y-auto space-y-4 text-sm text-slate-700 leading-relaxed">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="p-4 bg-slate-50 border-t border-slate-200 flex justify-end gap-3 shrink-0">
+        <button onclick="closeModuleSummaryModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-dark font-bold text-xs sm:text-sm">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Researcher / Developer Publish Config Modal -->
+  <div id="configModal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <span class="text-[11px] text-peach font-bold uppercase">Panel Peneliti / Publikasi</span>
+          <h3 class="font-nunito font-extrabold text-lg">Pengaturan Link Video YouTube & Modul PDF</h3>
+        </div>
+        <button onclick="closeConfigModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/25 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm">
+        <p class="text-slate-600 bg-peach-soft p-3 rounded-xl border border-peach">
+          Masukkan URL embed YouTube (format: <code class="font-mono text-crimson">https://www.youtube.com/embed/KODE_VIDEO</code>) dan URL Google Drive PDF modul agar tombol video & unduhan mengarah ke file publikasi aslimu.
+        </p>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">1. Embed URL Video Gejala #1</label>
+          <input type="text" id="cfgVideo1" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-xs" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">2. Embed URL Video Gejala #2 (Ayo Sehat Kemenkes)</label>
+          <input type="text" id="cfgVideo2" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-xs" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">3. Embed URL Video Perilaku Pencegahan Anemia</label>
+          <input type="text" id="cfgVideo3" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-xs" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">4. URL PDF Modul Pencegahan Anemia Remaja (BKKBN)</label>
+          <input type="text" id="cfgModul1" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-xs" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">5. URL PDF Buku Saku Pencegahan Anemia (Kemenkes RI)</label>
+          <input type="text" id="cfgModul2" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-xs" />
+        </div>
+      </div>
+      <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap justify-between gap-2 shrink-0">
+        <button onclick="resetMediaConfig()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs">Reset Default</button>
+        <div class="flex gap-2">
+          <button onclick="closeConfigModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs">Batal</button>
+          <button onclick="saveMediaConfig()" class="px-5 py-2 rounded-xl bg-teal-deep hover:bg-teal-darker text-white font-bold text-xs">Simpan Pengaturan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Toast Notification (Never use alert()) -->
+  <div id="toastNotification" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-peach flex items-center gap-3 text-xs sm:text-sm font-semibold">
+    <span id="toastIcon">✅</span>
+    <span id="toastMessage">Tersimpan!</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. NAVIGATION & HERO BANNER STATE
+    // -----------------------------------------------------------------------
+    const PAGE_META = {
+      home: {
+        title: 'PINTERAMIA',
+        subtitle: 'Pusat Interaktif Remaja Anti Anemia',
+        badge: 'Beranda Utama'
+      },
+      pengertian: {
+        title: 'PENGERTIAN ANEMIA',
+        subtitle: 'Memahami Definisi, Batas Kadar Hemoglobin (WHO), dan Prevalensi Remaja',
+        badge: 'Materi 1 • Pengertian'
+      },
+      penyebab: {
+        title: 'PENYEBAB ANEMIA',
+        subtitle: 'Mengenal Faktor Risiko Biologis dan Kebiasaan Sehari-hari pada Remaja',
+        badge: 'Materi 2 • Penyebab'
+      },
+      gejala: {
+        title: 'TANDA DAN GEJALA ANEMIA',
+        subtitle: 'Deteksi Dini Gejala 5L serta Skrining Mandiri Kesehatan Remaja',
+        badge: 'Materi 3 • Tanda & Gejala'
+      },
+      dampak: {
+        title: 'DAMPAK ANEMIA',
+        subtitle: 'Konsekuensi Anemia terhadap Kebugaran, Konsentrasi Belajar, dan Masa Depan',
+        badge: 'Materi 4 • Dampak'
+      },
+      pencegahan: {
+        title: 'PENCEGAHAN ANEMIA',
+        subtitle: 'Penerapan Gizi Seimbang Isi Piringku & Konsumsi Rutin Tablet Tambah Darah (TTD)',
+        badge: 'Materi 5 • Pencegahan'
+      },
+      modul: {
+        title: 'MODUL ANEMIA',
+        subtitle: 'Bahan Bacaan Resmi Kemenkes RI & BKKBN untuk Remaja Anti Anemia',
+        badge: 'Materi 6 • Modul & Buku Saku'
+      },
+      kuis: {
+        title: 'KUIS DAN GAME',
+        subtitle: 'Evaluasi Pemahaman & Permainan Interaktif Mitos vs Fakta Anemia',
+        badge: 'Evaluasi • Kuis & Game'
+      }
+    };
+
+    let visitedPages = new Set(JSON.parse(localStorage.getItem('pinteramia_visited')) || ['home']);
+
+    function navigateTo(pageId, subTarget = null) {
+      if (!PAGE_META[pageId]) pageId = 'home';
+
+      // Update active page section
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      const targetSection = document.getElementById(`page-${pageId}`);
+      if (targetSection) targetSection.classList.add('active');
+
+      // Update Hero Banner
+      const meta = PAGE_META[pageId];
+      document.getElementById('heroTitle').textContent = meta.title;
+      document.getElementById('heroSubtitle').textContent = meta.subtitle;
+      document.getElementById('heroBreadcrumb').innerHTML = `<span>${meta.badge}</span>`;
+
+      // Update Active Nav Styling
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === pageId) {
+          btn.classList.add('bg-white/20', 'text-peach');
+        } else {
+          btn.classList.remove('bg-white/20', 'text-peach');
+        }
+      });
+
+      // Track visited progress
+      visitedPages.add(pageId);
+      localStorage.setItem('pinteramia_visited', JSON.stringify([...visitedPages]));
+      updateProgressUI();
+
+      // Handle sub-targets (e.g. Pillar 1 / Pillar 2 on Pencegahan, or scrolling to tools)
+      if (pageId === 'pencegahan' && (subTarget === 'gizi' || subTarget === 'ttd')) {
+        switchPreventionPillar(subTarget);
+        setTimeout(() => {
+          const el = document.getElementById(subTarget === 'gizi' ? 'pillarContentGizi' : 'pillarContentTtd');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
+      } else if (subTarget) {
+        setTimeout(() => {
+          const el = document.getElementById(subTarget);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Update URL hash cleanly
+      history.replaceState(null, '', `#${pageId}`);
+    }
+
+    function updateProgressUI() {
+      const total = Object.keys(PAGE_META).length;
+      const count = visitedPages.size;
+      const pct = Math.round((count / total) * 100);
+
+      document.getElementById('learningProgressBar').style.width = `${pct}%`;
+      document.getElementById('visitedCountText').textContent = `${count}/${total}`;
+
+      visitedPages.forEach(page => {
+        const badge = document.getElementById(`badge-${page}`);
+        if (badge) badge.classList.remove('hidden');
+      });
+    }
+
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobileMenu');
+      const ham = document.getElementById('hamburgerIcon');
+      const close = document.getElementById('closeMenuIcon');
+      const isHidden = menu.classList.contains('hidden');
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : isHidden;
+
+      if (shouldOpen) {
+        menu.classList.remove('hidden');
+        ham.classList.add('hidden');
+        close.classList.remove('hidden');
+      } else {
+        menu.classList.add('hidden');
+        ham.classList.remove('hidden');
+        close.classList.add('hidden');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. PAGE 2: KALKULATOR HB (WHO) & GRAFIK PREVALENSI
+    // -----------------------------------------------------------------------
+    function calculateHbStatus() {
+      const ageGroup = document.getElementById('hbAgeGroup').value;
+      const gender = document.getElementById('hbGender').value;
+      const hb = parseFloat(document.getElementById('hbValueInput').value);
+      const resultBox = document.getElementById('hbResultBox');
+
+      if (isNaN(hb) || hb < 3 || hb > 22) {
+        showToast('Masukkan nilai kadar Hb yang valid (antara 3,0 – 22,0 g/dL).', '⚠️');
+        return;
+      }
+
+      // WHO Cut-offs (g/dL)
+      let normalThreshold = 12.0;
+      let mildLower = 11.0;
+
+      if (ageGroup === '5-11') {
+        normalThreshold = 11.5;
+        mildLower = 11.0;
+      } else if (ageGroup === '12-14') {
+        normalThreshold = 12.0;
+        mildLower = 11.0;
+      } else if (ageGroup === '15+') {
+        if (gender === 'L') {
+          normalThreshold = 13.0;
+          mildLower = 11.0;
+        } else {
+          normalThreshold = 12.0;
+          mildLower = 11.0;
+        }
+      }
+
+      let status = '';
+      let badgeColor = '';
+      let boxStyle = '';
+      let advice = '';
+
+      if (hb >= normalThreshold) {
+        status = 'NORMAL (Tidak Anemia)';
+        badgeColor = 'bg-emerald-600 text-white';
+        boxStyle = 'bg-emerald-50 border-emerald-300';
+        advice = `Selamat! Kadar Hb kamu (${hb} g/dL) memenuhi standar normal WHO (≥${normalThreshold} g/dL). Pertahankan pola makan bergizi seimbang (Isi Piringku) dan konsumsi TTD secara rutin bagi remaja putri.`;
+      } else if (hb >= mildLower) {
+        status = 'ANEMIA RINGAN';
+        badgeColor = 'bg-amber-500 text-white';
+        boxStyle = 'bg-amber-50 border-amber-300';
+        advice = `Kadar Hb kamu (${hb} g/dL) berada sedikit di bawah batas normal WHO (${normalThreshold} g/dL). Tingkatkan asupan makanan kaya zat besi (daging merah, hati ayam, telur, bayam) disertai Vitamin C, rutin minum TTD, dan konsultasikan dengan petugas UKS/Puskesmas.`;
+      } else if (hb >= 8.0) {
+        status = 'ANEMIA SEDANG';
+        badgeColor = 'bg-orange-600 text-white';
+        boxStyle = 'bg-orange-50 border-orange-300';
+        advice = `Kadar Hb kamu (${hb} g/dL) termasuk kategori Anemia Sedang. Segera periksakan diri ke Puskesmas atau dokter untuk mendapatkan suplementasi zat besi sesuai dosis terapi dan pemantauan kadar Hb.`;
+      } else {
+        status = 'ANEMIA BERAT';
+        badgeColor = 'bg-crimson text-white';
+        boxStyle = 'bg-rose-50 border-crimson';
+        advice = `Kadar Hb kamu (${hb} g/dL) tergolong Anemia Berat (<8,0 g/dL). Segera kunjungi fasilitas pelayanan kesehatan (Puskesmas/Rumah Sakit) bersama orang tua untuk penanganan medis lebih lanjut.`;
+      }
+
+      resultBox.className = `rounded-2xl p-5 border-2 transition-all ${boxStyle}`;
+      resultBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="px-3.5 py-1 rounded-full text-xs font-extrabold tracking-wide ${badgeColor}">${status}</span>
+          <span class="text-xs font-bold text-slate-600">Batas Normal Kelompok Ini: ≥ ${normalThreshold} g/dL</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${advice}</p>
+      `;
+      resultBox.classList.remove('hidden');
+    }
+
+    const PREVALENCE_DATA = {
+      nasional: [
+        { label: 'Remaja Putri (15–24 Tahun)', value: 18.0, color: 'bg-crimson', note: 'Lebih tinggi karena siklus menstruasi bulanan & asupan zat besi kurang' },
+        { label: 'Rata-rata Remaja Nasional (15–24 Tahun)', value: 15.5, color: 'bg-amber-500', note: 'Data Survei Kesehatan Indonesia (SKI) Kemenkes 2023' },
+        { label: 'Remaja Putra (15–24 Tahun)', value: 14.4, color: 'bg-teal-deep', note: 'Tetap berisiko akibat pola makan tidak teratur & percepatan pertumbuhan' }
+      ],
+      diy: [
+        { label: 'Kabupaten Kulon Progo', value: 41.67, color: 'bg-crimson', note: 'Tertinggi di Daerah Istimewa Yogyakarta (Dinkes DIY 2023)' },
+        { label: 'Kota Yogyakarta', value: 29.51, color: 'bg-rose-500', note: 'Peringkat ke-2 tertinggi di DIY' },
+        { label: 'Kabupaten Bantul', value: 28.30, color: 'bg-orange-500', note: 'Di atas rata-rata provinsi DIY' },
+        { label: 'Rata-rata Provinsi DIY (Remaja Putri)', value: 23.92, color: 'bg-amber-500', note: 'Angka prevalensi remaja putri DIY tahun 2023' },
+        { label: 'Kabupaten Sleman', value: 17.57, color: 'bg-teal-deep', note: 'Di bawah rata-rata DIY, tetap memerlukan pencegahan berkelanjutan' },
+        { label: 'Kabupaten Gunungkidul', value: 10.19, color: 'bg-emerald-600', note: 'Terendah di Daerah Istimewa Yogyakarta' }
+      ]
+    };
+
+    function switchPrevalenceChart(mode) {
+      const btnNas = document.getElementById('chartTabNasional');
+      const btnDiy = document.getElementById('chartTabDIY');
+
+      if (mode === 'nasional') {
+        btnNas.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-teal-deep text-white shadow transition-all';
+        btnDiy.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-dark transition-all';
+      } else {
+        btnDiy.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-teal-deep text-white shadow transition-all';
+        btnNas.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-dark transition-all';
+      }
+
+      const items = PREVALENCE_DATA[mode];
+      const maxVal = mode === 'nasional' ? 25 : 48;
+      const container = document.getElementById('prevalenceChartContainer');
+
+      container.innerHTML = items.map(item => {
+        const widthPct = Math.min(100, Math.round((item.value / maxVal) * 100));
+        return `
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+            <div class="flex justify-between items-center text-xs sm:text-sm font-bold text-slate-dark mb-1.5">
+              <span>${item.label}</span>
+              <span class="text-base font-extrabold text-teal-darker">${item.value.toString().replace('.', ',')}%</span>
+            </div>
+            <div class="w-full h-4 bg-slate-200 rounded-full overflow-hidden">
+              <div class="${item.color} h-full rounded-full transition-all duration-700" style="width: ${widthPct}%"></div>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1.5">${item.note}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. PAGE 3: PENYEBAB (6 INTERACTIVE CARDS + EXPANDABLE HIGHLIGHT)
+    // -----------------------------------------------------------------------
+    function toggleRentanDetail() {
+      const box = document.getElementById('rentanDetailBox');
+      const arrow = document.getElementById('rentanArrow');
+      const isHidden = box.classList.contains('hidden');
+      box.classList.toggle('hidden');
+      arrow.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    const PENYEBAB_ITEMS = [
+      {
+        title: 'Menstruasi setiap bulan',
+        desc: 'Remaja putri mengalami siklus menstruasi setiap bulan, sehingga kebutuhan zat besi meningkat dan lebih tinggi dibandingkan remaja putra yang tidak mengalami menstruasi.',
+        tip: 'Solusi: Penuhi cadangan zat besi dengan minum 1 tablet TTD setiap hari selama masa menstruasi.',
+        svg: `<svg viewBox="0 0 100 100" class="w-24 h-24"><rect x="24" y="26" width="52" height="52" rx="10" fill="#FFE4E6" stroke="#D9383A" stroke-width="3"/><rect x="24" y="26" width="52" height="14" rx="6" fill="#D9383A"/><circle cx="38" cy="52" r="4" fill="#D9383A"/><circle cx="50" cy="52" r="4" fill="#D9383A"/><circle cx="62" cy="52" r="4" fill="#D9383A"/><circle cx="38" cy="66" r="4" fill="#D9383A"/><circle cx="50" cy="66" r="4" fill="#94A3B8"/><circle cx="62" cy="66" r="4" fill="#94A3B8"/></svg>`
+      },
+      {
+        title: 'Tidak rutin konsumsi Tablet Tambah Darah (TTD)',
+        desc: 'Tablet Tambah Darah (TTD) membantu menjaga kadar hemoglobin dan mencegah kekurangan darah remaja putri yang kehilangan zat besi setiap bulan, jika tidak rutin dikonsumsi saat menstruasi akan mengakibatkan anemia.',
+        tip: 'Solusi: Buat alarm pengingat mingguan (misal setiap Jumat) bersama teman sekolah agar tidak lupa minum TTD.',
+        svg: `<svg viewBox="0 0 100 100" class="w-24 h-24"><circle cx="50" cy="50" r="38" fill="#FEF2F2"/><g transform="rotate(-25 50 50)"><rect x="28" y="38" width="44" height="22" rx="11" fill="#D9383A"/><path d="M50 38H61A11 11 0 0 1 61 60H50Z" fill="#FCA5A5"/></g><line x1="25" y1="25" x2="75" y2="75" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/></svg>`
+      },
+      {
+        title: 'Asupan zat besi tidak mencukupi',
+        desc: 'Remaja jarang mengonsumsi makanan hewani seperti daging, hati, dan ikan yang kaya zat besi dan lebih memilih makanan praktis cenderung rendah zat gizi, termasuk zat besi.',
+        tip: 'Solusi: Utamakan lauk hewani (hati ayam, daging sapi, ikan kembung, telur) yang mengandung zat besi heme yang mudah diserap tubuh.',
+        svg: `<svg viewBox="0 0 100 100" class="w-24 h-24"><ellipse cx="50" cy="62" rx="38" ry="20" fill="#DCFCE7" stroke="#16A34A" stroke-width="3"/><circle cx="38" cy="54" r="10" fill="#EF4444"/><circle cx="58" cy="52" r="11" fill="#F59E0B"/><circle cx="48" cy="62" r="9" fill="#22C55E"/><rect x="64" y="32" width="12" height="26" rx="4" fill="#38BDF8"/></svg>`
+      },
+      {
+        title: 'Konsumsi makanan/minuman penghambat penyerapan zat besi',
+        desc: 'Remaja lebih sering mengonsumsi teh dan kopi, sedangkan kandungan dalam teh dan kopi dapat menghambat absorpsi zat besi hingga 60–90%.',
+        tip: 'Solusi: Ganti es teh manis saat makan siang dengan air putih atau jus jeruk segar kaya Vitamin C!',
+        svg: `<svg viewBox="0 0 100 100" class="w-24 h-24"><rect x="14" y="14" width="72" height="72" rx="16" fill="#FFEDD5"/><path d="M26 44H56V62A14 14 0 0 1 42 76H40A14 14 0 0 1 26 62V44Z" fill="#FFFFFF" stroke="#9A3412" stroke-width="3"/><path d="M56 48H62A6 6 0 0 1 62 60H56" fill="none" stroke="#9A3412" stroke-width="3"/><rect x="30" y="50" width="22" height="16" rx="4" fill="#78350F"/><path d="M36 36C36 30 40 30 40 24M46 36C46 30 50 30 50 24" stroke="#9A3412" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>`
+      },
+      {
+        title: 'Pola makan tidak teratur',
+        desc: 'Kebiasaan melewatkan makan dan diet tidak sehat meningkatkan risiko anemia.',
+        tip: 'Solusi: Biasakan sarapan bergizi sebelum berangkat sekolah dan makan 3 kali sehari sesuai porsi Isi Piringku.',
+        svg: `<svg viewBox="0 0 100 100" class="w-24 h-24"><circle cx="50" cy="50" r="36" fill="#FCE7F3" stroke="#DB2777" stroke-width="3"/><circle cx="50" cy="50" r="24" fill="#FFFFFF" stroke="#F472B6" stroke-width="2"/><line x1="20" y1="26" x2="20" y2="74" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="80" y1="26" x2="80" y2="74" stroke="#475569" stroke-width="3" stroke-linecap="round"/></svg>`
+      },
+      {
+        title: 'Kurang pengetahuan tentang anemia',
+        desc: 'Anemia sering dianggap hal biasa, sehingga pencegahan tidak dilakukan secara optimal.',
+        tip: 'Solusi: Pelajari seluruh materi di PINTERAMIA dan bagikan informasi pencegahan anemia kepada teman sebaya!',
+        svg: `<svg viewBox="0 0 100 100" class="w-24 h-24"><circle cx="50" cy="52" r="36" fill="#E0F2FE"/><text x="30" y="34" fill="#D9383A" font-weight="800" font-size="16">?</text><text x="64" y="34" fill="#1E6288" font-weight="800" font-size="16">?</text><circle cx="50" cy="52" r="14" fill="#F5C3A6"/><path d="M34 84C34 68 42 64 50 64C58 64 66 68 66 84Z" fill="#1E6288"/></svg>`
+      }
+    ];
+
+    function renderPenyebabCards() {
+      const grid = document.getElementById('penyebabGrid');
+      grid.innerHTML = PENYEBAB_ITEMS.map((item, idx) => `
+        <div onclick="togglePenyebabCard(${idx})" class="cursor-pointer card-lift bg-white/10 hover:bg-white/15 backdrop-blur-sm border border-white/20 rounded-3xl p-6 text-center flex flex-col items-center justify-between transition-all">
+          <div class="flex flex-col items-center">
+            <div class="w-28 h-28 rounded-2xl bg-white p-2 flex items-center justify-center mb-4 shadow-md">
+              ${item.svg}
+            </div>
+            <h4 class="font-nunito font-extrabold text-lg text-white leading-snug">${item.title}</h4>
+            <p class="text-xs sm:text-sm text-sky-100 mt-2.5 leading-relaxed">${item.desc}</p>
+          </div>
+          <div id="penyebabTip-${idx}" class="hidden mt-4 pt-3 border-t border-white/20 text-xs text-peach font-semibold text-left w-full">
+            💡 ${item.tip}
+          </div>
+          <span class="mt-4 inline-block text-[11px] font-bold text-peach underline">Klik untuk lihat solusi</span>
+        </div>
+      `).join('');
+    }
+
+    function togglePenyebabCard(idx) {
+      const tipEl = document.getElementById(`penyebabTip-${idx}`);
+      if (tipEl) tipEl.classList.toggle('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. PAGE 4: TANDA & GEJALA (SELF-SCREENING CHECKLIST)
+    // -----------------------------------------------------------------------
+    const SCREENING_ITEMS = [
+      'Sering merasa lemah, letih, lesu, lelah, atau lunglai (5L) meski aktivitas ringan',
+      'Sering pusing, sakit kepala, atau mata berkunang-kunang saat berdiri',
+      'Sulit berkonsentrasi dan mudah mengantuk saat pelajaran di sekolah',
+      'Kelopak mata bagian dalam, bibir, atau telapak tangan tampak pucat',
+      'Jarang mengonsumsi lauk hewani (daging, hati, ikan, telur)',
+      'Sering minum teh atau kopi bersamaan/langsung setelah makan',
+      'Tidak rutin minum Tablet Tambah Darah (TTD) setiap minggu / saat menstruasi',
+      'Pernah merasakan jantung berdebar cepat atau napas pendek saat beraktivitas'
+    ];
+
+    function renderScreeningChecklist() {
+      const container = document.getElementById('screeningChecklist');
+      container.innerHTML = SCREENING_ITEMS.map((text, i) => `
+        <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:bg-peach-soft/60 cursor-pointer transition-colors select-none">
+          <input type="checkbox" onchange="updateScreeningScore()" class="screening-cb mt-1 w-4 h-4 accent-crimson rounded" value="${i}" />
+          <span class="text-xs sm:text-sm text-slate-700 font-medium leading-snug">${text}</span>
+        </label>
+      `).join('');
+    }
+
+    function updateScreeningScore() {
+      const checked = document.querySelectorAll('.screening-cb:checked').length;
+      const box = document.getElementById('screeningResultBox');
+
+      if (checked === 0) {
+        box.className = 'rounded-2xl p-5 bg-slate-50 border border-slate-200';
+        box.innerHTML = `<p class="text-sm font-semibold text-slate-700">Belum ada gejala/faktor risiko yang dipilih. Pertahankan gaya hidup sehat dan rutin konsumsi TTD!</p>`;
+      } else if (checked <= 2) {
+        box.className = 'rounded-2xl p-5 bg-emerald-50 border-2 border-emerald-300';
+        box.innerHTML = `
+          <div class="flex items-center justify-between mb-1">
+            <span class="px-3 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-extrabold">Risiko Rendah (${checked}/8 Indikator)</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-800 mt-1">Gejala minimal terdeteksi. Terus terapkan pola makan bergizi seimbang (Isi Piringku), hindari teh/kopi setelah makan, dan rutin minum TTD 1 tablet per minggu.</p>
+        `;
+      } else if (checked <= 5) {
+        box.className = 'rounded-2xl p-5 bg-amber-50 border-2 border-amber-400';
+        box.innerHTML = `
+          <div class="flex items-center justify-between mb-1">
+            <span class="px-3 py-0.5 rounded-full bg-amber-500 text-white text-xs font-extrabold">Perlu Waspada (${checked}/8 Indikator)</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-800 mt-1">Kamu mengalami beberapa tanda yang mengarah pada risiko anemia. Disarankan melakukan pengecekan kadar Hemoglobin (Hb) di UKS sekolah atau Puskesmas terdekat serta memperbaiki asupan zat besi.</p>
+        `;
+      } else {
+        box.className = 'rounded-2xl p-5 bg-rose-50 border-2 border-crimson';
+        box.innerHTML = `
+          <div class="flex items-center justify-between mb-1">
+            <span class="px-3 py-0.5 rounded-full bg-crimson text-white text-xs font-extrabold">Segera Periksa ke Puskesmas / UKS (${checked}/8 Indikator)</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-800 mt-1">Banyak gejala dan faktor risiko anemia yang kamu alami. Segera konsultasikan ke petugas kesehatan di Puskesmas atau UKS untuk pemeriksaan kadar Hb dan penanganan yang tepat.</p>
+        `;
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. PAGE 5: DAMPAK INTERACTIVE CAROUSEL & NUMBERED LIST
+    // -----------------------------------------------------------------------
+    const DAMPAK_SLIDES = [
+      {
+        num: 1,
+        title: 'Menurunnya daya tahan tubuh dan mudah terserang infeksi',
+        scenario: 'Contoh nyata di kehidupan remaja: Tubuh menjadi gampang terserang flu, batuk, radang tenggorokan, dan proses pemulihan saat sakit berlangsung lebih lama karena sel imun kekurangan pasokan oksigen.',
+        svg: `<svg viewBox="0 0 180 180" class="w-full h-full"><circle cx="90" cy="90" r="70" fill="#FEE2E2"/><path d="M90 34L136 54V94C136 124 116 144 90 154C64 144 44 124 44 94V54L90 34Z" fill="#FFFFFF" stroke="#D9383A" stroke-width="5"/><path d="M74 78L106 110M106 78L74 110" stroke="#D9383A" stroke-width="7" stroke-linecap="round"/></svg>`
+      },
+      {
+        num: 2,
+        title: 'Menurunnya kebugaran karena kondisi tubuh yang mudah lelah, letih, dan lesu',
+        scenario: 'Contoh nyata di kehidupan remaja: Cepat kehabisan napas saat pelajaran olahraga, tidak bersemangat mengikuti kegiatan ekstrakurikuler, dan sering merasa lemas sepanjang hari.',
+        svg: `<svg viewBox="0 0 180 180" class="w-full h-full"><circle cx="90" cy="90" r="70" fill="#FEF3C7"/><rect x="44" y="68" width="84" height="44" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="5"/><rect x="128" y="80" width="10" height="20" rx="3" fill="#D97706"/><rect x="52" y="76" width="18" height="28" rx="4" fill="#EF4444"/><text x="90" y="54" fill="#D97706" font-weight="800" font-size="16" text-anchor="middle">LOW ENERGY</text></svg>`
+      },
+      {
+        num: 3,
+        title: 'Menurunkan konsentrasi yang akan mempengaruhi akademik',
+        scenario: 'Contoh nyata di kehidupan remaja: Susah menangkap penjelasan guru di kelas, mengantuk saat belajar, sulit mengingat materi ujian, sehingga berisiko menurunkan prestasi akademik.',
+        svg: `<svg viewBox="0 0 180 180" class="w-full h-full"><circle cx="90" cy="90" r="70" fill="#E0F2FE"/><rect x="42" y="56" width="96" height="72" rx="10" fill="#1E6288"/><rect x="50" y="64" width="80" height="56" rx="6" fill="#FFFFFF"/><path d="M62 82L84 96L104 90L120 110" stroke="#D9383A" stroke-width="5" stroke-linecap="round" fill="none"/><text x="124" y="46" fill="#1E6288" font-weight="800" font-size="22">Zzz</text></svg>`
+      },
+      {
+        num: 4,
+        title: 'Dampak jangka panjang terhadap kehamilan (risiko KEK, BBLR, dan anak stunting)',
+        scenario: 'Contoh nyata di masa depan: Remaja putri adalah calon ibu. Anemia yang tidak ditangani sejak remaja meningkatkan risiko Kekurangan Energi Kronis (KEK), perdarahan saat persalinan, Bayi Berat Lahir Rendah (BBLR), dan melahirkan anak stunting.',
+        svg: `<svg viewBox="0 0 180 180" class="w-full h-full"><circle cx="90" cy="90" r="70" fill="#FFEDD5"/><circle cx="90" cy="56" r="22" fill="#F5C3A6"/><path d="M68 58C68 34 78 26 90 26C102 26 112 34 112 58" fill="#4A352F"/><path d="M58 148C58 110 70 92 90 92C112 92 126 112 122 148H58Z" fill="#F97316"/><path d="M48 44L36 38M132 44L144 38" stroke="#FACC15" stroke-width="4" stroke-linecap="round"/></svg>`
+      }
+    ];
+
+    let currentDampakIndex = 0;
+
+    function renderDampakSlide(index) {
+      currentDampakIndex = (index + DAMPAK_SLIDES.length) % DAMPAK_SLIDES.length;
+      const activeItem = DAMPAK_SLIDES[currentDampakIndex];
+
+      document.getElementById('dampakIllustrationBox').innerHTML = activeItem.svg;
+
+      document.getElementById('dampakDots').innerHTML = DAMPAK_SLIDES.map((_, i) => `
+        <button onclick="renderDampakSlide(${i})" class="h-2.5 rounded-full transition-all ${i === currentDampakIndex ? 'w-7 bg-teal-deep' : 'w-2.5 bg-slate-300 hover:bg-slate-400'}" aria-label="Slide ${i + 1}"></button>
+      `).join('');
+
+      document.getElementById('dampakListContainer').innerHTML = DAMPAK_SLIDES.map((item, i) => {
+        const isActive = i === currentDampakIndex;
+        return `
+          <button onclick="renderDampakSlide(${i})" class="w-full text-left p-4 rounded-2xl border-2 transition-all flex items-start gap-3.5 ${isActive ? 'bg-peach-soft border-crimson shadow-sm' : 'bg-white border-slate-100 hover:border-peach'}">
+            <span class="w-7 h-7 rounded-full font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5 ${isActive ? 'bg-crimson text-white' : 'bg-slate-200 text-slate-700'}">
+              ${item.num}
+            </span>
+            <span class="text-xs sm:text-sm font-bold leading-snug ${isActive ? 'text-slate-dark' : 'text-slate-600'}">
+              ${item.title}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('dampakScenarioBox').innerHTML = `
+        <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+          <strong class="text-teal-darker">Dampak #${activeItem.num}:</strong> ${activeItem.scenario}
+        </p>
+      `;
+    }
+
+    function changeDampakSlide(delta) {
+      renderDampakSlide(currentDampakIndex + delta);
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. PAGE 6: PENCEGAHAN (ISI PIRINGKU & TTD TRACKER)
+    // -----------------------------------------------------------------------
+    const PLATE_SEGMENTS = {
+      lauk: {
+        title: 'Lauk Pauk (1/6 Piring) — Sumber Utama Zat Besi & Protein',
+        badge: 'Zat Besi Heme & Non-Heme',
+        badgeClass: 'bg-crimson text-white',
+        cardClass: 'bg-rose-50 border-rose-200',
+        desc: 'Lauk hewani mengandung zat besi heme yang paling mudah diserap tubuh (20–30%), sangat penting untuk membentuk hemoglobin.',
+        examples: 'Hati ayam, hati sapi, daging sapi tanpa lemak, ikan kembung, ikan tongkol, ayam, telur, serta lauk nabati seperti tempe, tahu, dan kacang-kacangan.'
+      },
+      pokok: {
+        title: 'Makanan Pokok (2/6 Piring) — Sumber Energi Belajar',
+        badge: 'Karbohidrat Kompleks',
+        badgeClass: 'bg-amber-600 text-white',
+        cardClass: 'bg-amber-50 border-amber-200',
+        desc: 'Memberikan energi utama bagi remaja agar tidak mudah lemas saat beraktivitas di sekolah.',
+        examples: 'Nasi putih/merah, jagung, ubi jalar, kentang, singkong, dan roti gandum.'
+      },
+      sayur: {
+        title: 'Sayuran (2/6 Piring) — Kaya Zat Besi Nabati & Asam Folat',
+        badge: 'Zat Besi Non-Heme & Folat',
+        badgeClass: 'bg-emerald-600 text-white',
+        cardClass: 'bg-emerald-50 border-emerald-200',
+        desc: 'Sayuran berwarna hijau tua kaya akan asam folat dan zat besi nabati yang mendukung pembentukan sel darah merah.',
+        examples: 'Bayam, kangkung, daun kelor, daun singkong, brokoli, sawi hijau, dan buncis.'
+      },
+      buah: {
+        title: 'Buah-Buahan (1/6 Piring) — Sumber Vitamin C Penyerap Zat Besi',
+        badge: 'Enhancer Penyerapan Fe',
+        badgeClass: 'bg-pink-600 text-white',
+        cardClass: 'bg-pink-50 border-pink-200',
+        desc: 'Vitamin C membantu mengubah zat besi nabati menjadi bentuk yang mudah diserap usus.',
+        examples: 'Jambu biji merah, jeruk, pepaya, mangga, stroberi, kiwi, dan nanas.'
+      }
+    };
+
+    function selectPlateSegment(key) {
+      const seg = PLATE_SEGMENTS[key] || PLATE_SEGMENTS.lauk;
+      const card = document.getElementById('plateDetailCard');
+      card.className = `rounded-2xl p-6 border-2 transition-all ${seg.cardClass}`;
+      card.innerHTML = `
+        <span class="inline-block px-3 py-0.5 rounded-full text-xs font-extrabold mb-2 ${seg.badgeClass}">${seg.badge}</span>
+        <h4 class="font-nunito font-extrabold text-lg sm:text-xl text-slate-dark">${seg.title}</h4>
+        <p class="text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">${seg.desc}</p>
+        <div class="mt-3 pt-3 border-t border-black/10 text-xs sm:text-sm text-slate-800">
+          <strong>Contoh Makanan:</strong> ${seg.examples}
+        </div>
+      `;
+    }
+
+    function switchPreventionPillar(pillar) {
+      const btnGizi = document.getElementById('pillarBtnGizi');
+      const btnTtd = document.getElementById('pillarBtnTtd');
+      const contentGizi = document.getElementById('pillarContentGizi');
+      const contentTtd = document.getElementById('pillarContentTtd');
+
+      if (pillar === 'gizi') {
+        btnGizi.className = 'rounded-3xl p-5 border-2 border-teal-deep bg-teal-light/60 text-center flex flex-col items-center transition-all shadow-sm';
+        btnTtd.className = 'rounded-3xl p-5 border-2 border-slate-200 bg-white hover:border-crimson/50 text-center flex flex-col items-center transition-all';
+        contentGizi.classList.remove('hidden');
+        contentTtd.classList.add('hidden');
+      } else {
+        btnTtd.className = 'rounded-3xl p-5 border-2 border-crimson bg-crimson-light/60 text-center flex flex-col items-center transition-all shadow-sm';
+        btnGizi.className = 'rounded-3xl p-5 border-2 border-slate-200 bg-white hover:border-teal-deep/50 text-center flex flex-col items-center transition-all';
+        contentTtd.classList.remove('hidden');
+        contentGizi.classList.add('hidden');
+      }
+    }
+
+    let ttdWeeksState = [false, false, false, false];
+
+    function renderTtdTracker() {
+      const container = document.getElementById('ttdWeekButtons');
+      const doneCount = ttdWeeksState.filter(Boolean).length;
+      document.getElementById('ttdProgressText').textContent = `${doneCount} / 4 Minggu`;
+
+      container.innerHTML = ttdWeeksState.map((done, idx) => `
+        <button onclick="toggleTtdWeek(${idx})" class="p-3.5 rounded-2xl border-2 text-left transition-all flex items-center justify-between ${done ? 'bg-emerald-600 text-white border-emerald-700 shadow' : 'bg-white text-slate-dark border-slate-200 hover:border-teal-deep'}">
+          <div>
+            <p class="font-extrabold text-xs sm:text-sm">Minggu ke-${idx + 1}</p>
+            <p class="text-[11px] ${done ? 'text-emerald-100' : 'text-slate-500'}">${done ? 'Sudah diminum ✓' : 'Klik untuk tandai'}</p>
+          </div>
+          <span class="text-lg">${done ? '💊' : '⚪'}</span>
+        </button>
+      `).join('');
+
+      const fb = document.getElementById('ttdFeedbackBox');
+      if (doneCount === 4) {
+        fb.innerHTML = `<strong class="text-emerald-700">🎉 Hebat! 100% Patuh Bulan Ini!</strong> Kamu telah memenuhi target 4 tablet TTD dalam sebulan. Jangan lupa tambah 1 tablet/hari saat sedang menstruasi ya!`;
+      } else if (doneCount > 0) {
+        fb.innerHTML = `<strong class="text-teal-deep">Bagus! (${doneCount}/4 minggu tercapai).</strong> Teruskan kebiasaan minum TTD setiap minggu pada hari yang sama bersama air putih atau jus jeruk.`;
+      } else {
+        fb.innerHTML = `Yuk mulai centang jadwal minum TTD mingguanmu untuk menjaga kadar Hb tetap normal!`;
+      }
+    }
+
+    function toggleTtdWeek(idx) {
+      ttdWeeksState[idx] = !ttdWeeksState[idx];
+      renderTtdTracker();
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. PAGE 7: MODUL SUMMARY MODAL & EXTERNAL LINKS
+    // -----------------------------------------------------------------------
+    const MODULE_SUMMARIES = {
+      bkkbn: {
+        title: 'Ringkasan: Modul Edukasi dan Aksi Remaja untuk Gizi dan Pencegahan Anemia (BKKBN, 2023)',
+        html: `
+          <div class="space-y-3">
+            <p class="font-bold text-teal-darker">Penerbit: Direktorat Bina Ketahanan Remaja, BKKBN / Kemendukbangga bekerja sama dengan GenRe Indonesia & Rise Foundation (2023).</p>
+            <div class="bg-sky-50 p-4 rounded-2xl border border-sky-100 space-y-2">
+              <p class="font-bold text-slate-dark">Pokok Bahasan Utama:</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong>Gizi Seimbang Remaja:</strong> Pemahaman kebutuhan zat gizi makro dan mikro pada masa pubertas serta penerapan panduan <em>Isi Piringku</em>.</li>
+                <li><strong>Mengenal Anemia & Dampaknya:</strong> Peran hemoglobin dalam transportasi oksigen, kerentanan remaja putri akibat menstruasi, serta dampak terhadap konsentrasi belajar dan masa depan.</li>
+                <li><strong>Kepatuhan Tablet Tambah Darah (TTD):</strong> Mekanisme kerja zat besi dan asam folat dalam TTD serta cara mengatasi efek samping ringan (mual/feses gelap).</li>
+                <li><strong>Aksi Nyata & Kampanye Teman Sebaya:</strong> Mendorong remaja menjadi <em>agent of change</em> melalui edukasi sebaya di sekolah dan komunitas GenRe.</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      kemenkes: {
+        title: 'Ringkasan: Buku Saku Pencegahan Anemia pada Ibu Hamil dan Remaja Putri (Kemenkes RI, 2023)',
+        html: `
+          <div class="space-y-3">
+            <p class="font-bold text-crimson">Penerbit: Kementerian Kesehatan Republik Indonesia (2023).</p>
+            <div class="bg-rose-50 p-4 rounded-2xl border border-rose-100 space-y-2">
+              <p class="font-bold text-slate-dark">Pokok Bahasan Utama:</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong>Definisi & Ambang Batas Hb:</strong> Remaja putri usia ≥12 tahun dikategorikan anemia apabila kadar Hb &lt; 12,0 g/dL.</li>
+                <li><strong>Tanda dan Gejala (5L & 5P):</strong> Lemah, Letih, Lesu, Lelah, Lunglai disertai pucat pada kelopak mata bawah, bibir, lidah, kulit, dan telapak tangan.</li>
+                <li><strong>Pencegahan Terpadu:</strong> Konsumsi makanan kaya zat besi (lauk hewani & nabati), meningkatkan asupan Vitamin C, serta membatasi teh/kopi saat makan.</li>
+                <li><strong>Suplementasi TTD Rematri:</strong> Dosis 1 tablet setiap minggu sepanjang tahun dan 1 tablet setiap hari selama menstruasi.</li>
+              </ul>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function openModuleSummaryModal(key) {
+      const mod = MODULE_SUMMARIES[key];
+      document.getElementById('moduleSummaryTitle').textContent = mod.title;
+      document.getElementById('moduleSummaryBody').innerHTML = mod.html;
+      document.getElementById('moduleSummaryModal').classList.remove('hidden');
+    }
+
+    function closeModuleSummaryModal() {
+      document.getElementById('moduleSummaryModal').classList.add('hidden');
+    }
+
+    function openExternalResource(configKey) {
+      const url = mediaConfig[configKey];
+      if (url) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. PAGE 8: KUIS PILIHAN GANDA & GAME MITOS VS FAKTA + CSV EXPORT
+    // -----------------------------------------------------------------------
+    const QUIZ_QUESTIONS = [
+      {
+        q: 'Berapa batas kadar Hemoglobin (Hb) normal menurut WHO untuk remaja putri tidak hamil usia ≥ 15 tahun?',
+        options: ['≥ 10,5 g/dL', '≥ 11,0 g/dL', '≥ 12,0 g/dL', '≥ 14,5 g/dL'],
+        answer: 2,
+        explanation: 'Menurut WHO, kadar Hb normal untuk usia 12–14 tahun dan perempuan tidak hamil usia ≥15 tahun adalah ≥ 12,0 g/dL.'
+      },
+      {
+        q: 'Apa fungsi utama Hemoglobin (Hb) di dalam sel darah merah?',
+        options: [
+          'Mengikat oksigen dan mengantarkannya ke seluruh sel tubuh',
+          'Menghancurkan bakteri di lambung',
+          'Menyimpan cadangan lemak tubuh',
+          'Mengatur suhu kulit saat berkeringat'
+        ],
+        answer: 0,
+        explanation: 'Hemoglobin terbentuk dari zat besi dan protein yang berfungsi mengikat oksigen dari paru-paru dan mengedarkannya ke seluruh sel tubuh.'
+      },
+      {
+        q: 'Berdasarkan data Dinkes DIY tahun 2023, kabupaten mana di DIY yang memiliki prevalensi anemia remaja putri tertinggi?',
+        options: ['Sleman (17,57%)', 'Gunungkidul (10,19%)', 'Kulon Progo (41,67%)', 'Bantul (28,30%)'],
+        answer: 2,
+        explanation: 'Di DIY (rata-rata 23,92%), angka tertinggi tercatat di Kulon Progo (41,67%), diikuti Kota Yogyakarta (29,51%), Bantul (28,30%), Sleman (17,57%), dan Gunungkidul (10,19%).'
+      },
+      {
+        q: 'Mengapa remaja putri lebih rentan mengalami anemia dibandingkan remaja putra?',
+        options: [
+          'Karena remaja putri lebih banyak berolahraga',
+          'Karena mengalami siklus menstruasi setiap bulan sehingga kehilangan zat besi',
+          'Karena remaja putra tidak membutuhkan zat besi',
+          'Karena remaja putri terlalu banyak minum air putih'
+        ],
+        answer: 1,
+        explanation: 'Remaja putri mengalami menstruasi setiap bulan yang menyebabkan kehilangan darah dan zat besi sehingga kebutuhannya lebih tinggi.'
+      },
+      {
+        q: 'Minuman berikut ini dapat menghambat penyerapan zat besi hingga 60–90% jika dikonsumsi bersamaan dengan makan adalah...',
+        options: ['Air putih dan jus jeruk', 'Teh dan kopi', 'Jus jambu biji dan air lemon', 'Air kelapa murni'],
+        answer: 1,
+        explanation: 'Kandungan tanin dan polifenol dalam teh serta kopi dapat menghambat penyerapan zat besi hingga 60–90%.'
+      },
+      {
+        q: 'Gejala khas anemia pada remaja dikenal dengan istilah 5L, yaitu...',
+        options: [
+          'Lapar, Lelah, Lemas, Lupa, Linglung',
+          'Lemah, Letih, Lesu, Lelah, Lunglai',
+          'Lesu, Lemas, Lincah, Lelah, Lapar',
+          'Lemah, Lelah, Lupa, Lunglai, Lincah'
+        ],
+        answer: 1,
+        explanation: 'Gejala 5L adalah Lemah, Letih, Lesu, Lelah, dan Lunglai yang sering disertai sakit kepala/pusing.'
+      },
+      {
+        q: 'Manakah yang merupakan dampak jangka panjang anemia pada remaja putri di masa depan?',
+        options: [
+          'Meningkatkan tinggi badan secara drastis',
+          'Risiko KEK saat hamil, Bayi Berat Lahir Rendah (BBLR), dan anak stunting',
+          'Menyebabkan tekanan darah selalu tinggi',
+          'Mempercepat pertumbuhan rambut'
+        ],
+        answer: 1,
+        explanation: 'Anemia yang berlanjut hingga kehamilan meningkatkan risiko KEK, perdarahan, BBLR, dan anak stunting.'
+      },
+      {
+        q: 'Bagaimana aturan minum Tablet Tambah Darah (TTD) yang dianjurkan bagi remaja putri?',
+        options: [
+          '1 tablet setiap hari sepanjang tahun',
+          '1 tablet setiap minggu di hari yang sama sepanjang tahun, serta 1 tablet/hari saat menstruasi',
+          '1 tablet setiap bulan saja',
+          '3 tablet sekaligus setiap akhir pekan'
+        ],
+        answer: 1,
+        explanation: 'Dosis program pencegahan anemia remaja putri adalah 1 tablet per minggu sepanjang tahun dan 1 tablet per hari selama menstruasi.'
+      },
+      {
+        q: 'Zat gizi apa yang membantu meningkatkan penyerapan zat besi di dalam tubuh?',
+        options: ['Vitamin C (misalnya dari jeruk dan jambu biji)', 'Kafein dari kopi', 'Tanin dari teh pekat', 'Gula berlebih'],
+        answer: 0,
+        explanation: 'Vitamin C bertindak sebagai enhancer yang membantu meningkatkan penyerapan zat besi non-heme di saluran pencernaan.'
+      },
+      {
+        q: 'Dalam panduan gizi seimbang "Isi Piringku", sumber zat besi heme yang paling mudah diserap tubuh berasal dari...',
+        options: ['Lauk hewani seperti hati ayam, daging sapi, ikan, dan telur', 'Minuman bersoda', 'Kerupuk dan gorengan', 'Permen dan kue manis'],
+        answer: 0,
+        explanation: 'Lauk hewani mengandung zat besi heme dengan bioavailabilitas tinggi yang sangat efektif mencegah anemia.'
+      }
+    ];
+
+    const MYTH_STATEMENTS = [
+      {
+        statement: 'Minum es teh manis langsung setelah makan bakso atau nasi padang tidak memengaruhi penyerapan zat besi.',
+        isTrue: false,
+        explanation: 'MITOS (Salah)! Teh mengandung tanin yang dapat menghambat penyerapan zat besi hingga 60–90%. Beri jeda minimal 2 jam setelah makan.'
+      },
+      {
+        statement: 'Anemia hanya bisa dialami oleh remaja putri, sedangkan remaja putra kebal terhadap anemia.',
+        isTrue: false,
+        explanation: 'MITOS (Salah)! Data SKI Kemenkes 2023 mencatat prevalensi anemia remaja putra sebesar 14,4% akibat pola makan tidak teratur dan pertumbuhan pesat.'
+      },
+      {
+        statement: 'Minum Tablet Tambah Darah (TTD) menyebabkan tekanan darah tinggi (hipertensi) dan membuat badan gemuk.',
+        isTrue: false,
+        explanation: 'MITOS (Salah)! TTD berisi zat besi dan asam folat untuk membentuk hemoglobin, bukan penambah tekanan darah maupun kalori penyebab kegemukan.'
+      },
+      {
+        statement: 'Feses (tinja) yang berwarna kehitaman setelah minum Tablet Tambah Darah adalah hal yang normal dan tidak berbahaya.',
+        isTrue: true,
+        explanation: 'FAKTA (Benar)! Sisa zat besi yang tidak diserap tubuh akan dibuang melalui feses sehingga warnanya tampak lebih gelap, dan itu normal.'
+      },
+      {
+        statement: 'Remaja putri dianjurkan minum 1 Tablet Tambah Darah setiap minggu dan 1 tablet setiap hari selama menstruasi.',
+        isTrue: true,
+        explanation: 'FAKTA (Benar)! Aturan ini sesuai pedoman Kementerian Kesehatan RI untuk mengganti zat besi yang hilang saat menstruasi.'
+      },
+      {
+        statement: 'Mengonsumsi buah kaya Vitamin C seperti jeruk atau jambu biji membantu tubuh menyerap zat besi lebih optimal.',
+        isTrue: true,
+        explanation: 'FAKTA (Benar)! Vitamin C mengubah zat besi menjadi bentuk yang lebih mudah diserap oleh usus.'
+      },
+      {
+        statement: 'Sering mengantuk, sulit berkonsentrasi di kelas, dan kelopak mata bagian dalam pucat merupakan tanda anemia.',
+        isTrue: true,
+        explanation: 'FAKTA (Benar)! Kekurangan hemoglobin membuat pasokan oksigen ke otak berkurang sehingga konsentrasi menurun.'
+      },
+      {
+        statement: 'Hati ayam, daging merah, ikan, dan telur memiliki zat besi yang lebih mudah diserap tubuh dibanding sayuran saja.',
+        isTrue: true,
+        explanation: 'FAKTA (Benar)! Pangan hewani mengandung zat besi heme dengan tingkat penyerapan jauh lebih tinggi dibanding zat besi non-heme pada tumbuhan.'
+      },
+      {
+        statement: 'Anemia pada remaja tidak perlu ditangani karena akan sembuh sendiri setelah lulus sekolah.',
+        isTrue: false,
+        explanation: 'MITOS (Salah)! Anemia yang dibiarkan akan menurunkan prestasi akademik serta meningkatkan risiko komplikasi kehamilan (KEK, BBLR, stunting) di masa depan.'
+      },
+      {
+        statement: 'Minum TTD pada malam hari sebelum tidur setelah makan dapat membantu mengurangi rasa mual.',
+        isTrue: true,
+        explanation: 'FAKTA (Benar)! Mengonsumsi TTD setelah makan malam menjelang tidur adalah tips efektif agar remaja tetap nyaman dan patuh minum TTD.'
+      }
+    ];
+
+    let quizState = { index: 0, score: 0, answered: false };
+    let mythState = { index: 0, score: 0, streak: 0, maxStreak: 0, answered: false };
+    let savedRecords = JSON.parse(localStorage.getItem('pinteramia_skripsi_records')) || [];
+
+    function updateSavedRecordsUI() {
+      document.getElementById('savedRecordsCount').textContent = savedRecords.length;
+    }
+
+    function saveEvaluationRecord(gameType, scorePercent, correctCount, totalCount) {
+      const name = document.getElementById('respName').value.trim() || 'Anonim';
+      const school = document.getElementById('respSchool').value.trim() || '-';
+      const testType = document.getElementById('respTestType').value;
+
+      savedRecords.push({
+        timestamp: new Date().toLocaleString('id-ID'),
+        name,
+        school,
+        testType,
+        gameType,
+        correct: `${correctCount}/${totalCount}`,
+        score: scorePercent
+      });
+
+      localStorage.setItem('pinteramia_skripsi_records', JSON.stringify(savedRecords));
+      updateSavedRecordsUI();
+    }
+
+    function exportRecordsToCSV() {
+      if (savedRecords.length === 0) {
+        showToast('Belum ada data skor yang tersimpan. Selesaikan kuis/game terlebih dahulu!', 'ℹ️');
+        return;
+      }
+
+      const headers = ['Waktu', 'Nama_Responden', 'Sekolah_Kelas', 'Jenis_Evaluasi', 'Mode_Permainan', 'Jawaban_Benar', 'Skor_Akhir'];
+      const rows = savedRecords.map(r => [
+        `"${r.timestamp}"`,
+        `"${r.name.replace(/"/g, '""')}"`,
+        `"${r.school.replace(/"/g, '""')}"`,
+        `"${r.testType}"`,
+        `"${r.gameType}"`,
+        `"${r.correct}"`,
+        r.score
+      ].join(','));
+
+      const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows].join('\n');
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement('a');
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', `Rekap_Skor_PINTERAMIA_${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('File CSV rekap nilai berhasil diunduh!', '📊');
+    }
+
+    // --- GAME 1: QUIZ ENGINE ---
+    function startQuizGame() {
+      quizState = { index: 0, score: 0, answered: false };
+      const arena = document.getElementById('activeGameArena');
+      arena.classList.remove('hidden');
+      renderQuizQuestion();
+      arena.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderQuizQuestion() {
+      const arena = document.getElementById('activeGameArena');
+      const total = QUIZ_QUESTIONS.length;
+      const item = QUIZ_QUESTIONS[quizState.index];
+      const progressPct = Math.round(((quizState.index) / total) * 100);
+
+      arena.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 mb-6">
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-teal-deep text-white text-xs font-extrabold">Kuis Pilihan Ganda</span>
+            <span class="text-xs font-bold text-slate-500">Soal ${quizState.index + 1} dari ${total}</span>
+          </div>
+          <span class="text-xs font-extrabold text-teal-deep">Skor Sementara: ${quizState.score * 10}</span>
+        </div>
+
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-6">
+          <div class="h-full bg-teal-deep transition-all duration-300" style="width: ${progressPct}%"></div>
+        </div>
+
+        <h4 class="font-nunito font-extrabold text-lg sm:text-xl text-slate-dark mb-5 leading-snug">
+          ${quizState.index + 1}. ${item.q}
+        </h4>
+
+        <div id="quizOptionsContainer" class="space-y-3 mb-6">
+          ${item.options.map((opt, idx) => `
+            <button onclick="submitQuizAnswer(${idx})" class="quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-teal-deep hover:bg-teal-light/40 font-semibold text-xs sm:text-sm text-slate-800 transition-all flex items-center gap-3">
+              <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-extrabold text-xs flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+              <span>${opt}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <div id="quizExplanationBox" class="hidden rounded-2xl p-4 mb-5 text-xs sm:text-sm"></div>
+
+        <div class="flex justify-end">
+          <button id="quizNextBtn" onclick="nextQuizQuestion()" class="hidden px-6 py-3 rounded-xl bg-teal-deep hover:bg-teal-darker text-white font-bold text-xs sm:text-sm shadow">
+            ${quizState.index + 1 < total ? 'Soal Berikutnya →' : 'Lihat Hasil Akhir 🏆'}
+          </button>
+        </div>
+      `;
+    }
+
+    function submitQuizAnswer(selectedIdx) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+
+      const item = QUIZ_QUESTIONS[quizState.index];
+      const isCorrect = selectedIdx === item.answer;
+      if (isCorrect) quizState.score++;
+
+      const buttons = document.querySelectorAll('.quiz-opt-btn');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === item.answer) {
+          btn.className = 'quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 font-bold text-xs sm:text-sm text-emerald-900 flex items-center gap-3';
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.className = 'quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-crimson bg-rose-50 font-bold text-xs sm:text-sm text-rose-900 flex items-center gap-3';
+        } else {
+          btn.classList.add('opacity-60');
+        }
+      });
+
+      const expBox = document.getElementById('quizExplanationBox');
+      expBox.className = `rounded-2xl p-4 mb-5 text-xs sm:text-sm border ${isCorrect ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-rose-50 border-rose-300 text-rose-900'}`;
+      expBox.innerHTML = `<strong>${isCorrect ? '✅ Jawaban Benar!' : '❌ Kurang Tepat.'}</strong> ${item.explanation}`;
+      expBox.classList.remove('hidden');
+
+      document.getElementById('quizNextBtn').classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      if (quizState.index + 1 < QUIZ_QUESTIONS.length) {
+        quizState.index++;
+        quizState.answered = false;
+        renderQuizQuestion();
+      } else {
+        finishQuizGame();
+      }
+    }
+
+    function finishQuizGame() {
+      const total = QUIZ_QUESTIONS.length;
+      const finalScore = Math.round((quizState.score / total) * 100);
+      saveEvaluationRecord('Kuis Pilihan Ganda', finalScore, quizState.score, total);
+
+      let predicate = finalScore >= 80 ? 'Sangat Baik (Duta Remaja Anti Anemia 🏆)' : finalScore >= 60 ? 'Baik (Terus Tingkatkan! 🌟)' : 'Perlu Belajar Lagi (Baca Kembali Materi 📘)';
+
+      const arena = document.getElementById('activeGameArena');
+      arena.innerHTML = `
+        <div class="text-center max-w-xl mx-auto py-4 space-y-5">
+          <div class="w-20 h-20 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-4xl mx-auto shadow">🏆</div>
+          <div>
+            <span class="px-3 py-1 rounded-full bg-teal-light text-teal-deep text-xs font-extrabold">Hasil Evaluasi Kuis</span>
+            <h4 class="font-nunito font-extrabold text-3xl sm:text-4xl text-slate-dark mt-2">Skor Kamu: ${finalScore} / 100</h4>
+            <p class="text-sm font-bold text-teal-deep mt-1">${predicate}</p>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-1">
+            <p><strong>Responden:</strong> ${document.getElementById('respName').value.trim() || 'Anonim'} (${document.getElementById('respTestType').value})</p>
+            <p><strong>Jawaban Benar:</strong> ${quizState.score} dari ${total} soal</p>
+            <p class="text-[11px] text-emerald-700 font-semibold mt-1">✓ Data nilai telah tersimpan otomatis dan dapat diunduh melalui tombol "Unduh Rekap Nilai (CSV)".</p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="startQuizGame()" class="px-5 py-3 rounded-xl bg-teal-deep text-white font-bold text-xs sm:text-sm hover:bg-teal-darker">Ulangi Kuis</button>
+            <button onclick="startMythGame()" class="px-5 py-3 rounded-xl bg-crimson text-white font-bold text-xs sm:text-sm hover:bg-rose-700">Coba Game Mitos vs Fakta →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- GAME 2: MYTH VS FACT ENGINE ---
+    function startMythGame() {
+      mythState = { index: 0, score: 0, streak: 0, maxStreak: 0, answered: false };
+      const arena = document.getElementById('activeGameArena');
+      arena.classList.remove('hidden');
+      renderMythRound();
+      arena.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderMythRound() {
+      const arena = document.getElementById('activeGameArena');
+      const total = MYTH_STATEMENTS.length;
+      const item = MYTH_STATEMENTS[mythState.index];
+
+      arena.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 mb-6">
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-crimson text-white text-xs font-extrabold">Game Mitos vs Fakta</span>
+            <span class="text-xs font-bold text-slate-500">Pernyataan ${mythState.index + 1} / ${total}</span>
+          </div>
+          <div class="flex items-center gap-3 text-xs font-extrabold">
+            <span class="text-amber-600">🔥 Streak: ${mythState.streak}</span>
+            <span class="text-teal-deep">Skor: ${mythState.score * 10}</span>
+          </div>
+        </div>
+
+        <div class="bg-peach-soft rounded-3xl p-6 sm:p-8 border-2 border-peach text-center mb-6">
+          <p class="text-xs font-bold text-crimson uppercase tracking-wider mb-2">Benar (Fakta) atau Salah (Mitos)?</p>
+          <h4 class="font-nunito font-extrabold text-lg sm:text-2xl text-slate-dark leading-relaxed">
+            "${item.statement}"
+          </h4>
+        </div>
+
+        <div id="mythButtonsRow" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto mb-6">
+          <button onclick="submitMythAnswer(true)" class="myth-choice-btn p-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-nunito font-extrabold text-lg shadow-md flex items-center justify-center gap-2 transition-transform active:scale-95">
+            <span>✓</span>
+            <span>BENAR (FAKTA)</span>
+          </button>
+          <button onclick="submitMythAnswer(false)" class="myth-choice-btn p-4 rounded-2xl bg-crimson hover:bg-rose-700 text-white font-nunito font-extrabold text-lg shadow-md flex items-center justify-center gap-2 transition-transform active:scale-95">
+            <span>✕</span>
+            <span>SALAH (MITOS)</span>
+          </button>
+        </div>
+
+        <div id="mythFeedbackBox" class="hidden rounded-2xl p-4 mb-5 text-xs sm:text-sm"></div>
+
+        <div class="flex justify-end">
+          <button id="mythNextBtn" onclick="nextMythRound()" class="hidden px-6 py-3 rounded-xl bg-teal-deep hover:bg-teal-darker text-white font-bold text-xs sm:text-sm shadow">
+            ${mythState.index + 1 < total ? 'Pernyataan Berikutnya →' : 'Lihat Lencana Akhir 🎖️'}
+          </button>
+        </div>
+      `;
+    }
+
+    function submitMythAnswer(userSaidTrue) {
+      if (mythState.answered) return;
+      mythState.answered = true;
+
+      const item = MYTH_STATEMENTS[mythState.index];
+      const isCorrect = userSaidTrue === item.isTrue;
+
+      if (isCorrect) {
+        mythState.score++;
+        mythState.streak++;
+        if (mythState.streak > mythState.maxStreak) mythState.maxStreak = mythState.streak;
+      } else {
+        mythState.streak = 0;
+      }
+
+      document.querySelectorAll('.myth-choice-btn').forEach(b => {
+        b.disabled = true;
+        b.classList.add('opacity-60');
+      });
+
+      const fb = document.getElementById('mythFeedbackBox');
+      fb.className = `rounded-2xl p-4 mb-5 text-xs sm:text-sm border ${isCorrect ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-rose-50 border-rose-300 text-rose-900'}`;
+      fb.innerHTML = `<strong>${isCorrect ? '🎉 Tepat Sekali!' : '💡 Yuk Luruskan!'}</strong> ${item.explanation}`;
+      fb.classList.remove('hidden');
+
+      document.getElementById('mythNextBtn').classList.remove('hidden');
+    }
+
+    function nextMythRound() {
+      if (mythState.index + 1 < MYTH_STATEMENTS.length) {
+        mythState.index++;
+        mythState.answered = false;
+        renderMythRound();
+      } else {
+        finishMythGame();
+      }
+    }
+
+    function finishMythGame() {
+      const total = MYTH_STATEMENTS.length;
+      const finalScore = Math.round((mythState.score / total) * 100);
+      saveEvaluationRecord('Game Mitos vs Fakta', finalScore, mythState.score, total);
+
+      const arena = document.getElementById('activeGameArena');
+      arena.innerHTML = `
+        <div class="text-center max-w-xl mx-auto py-4 space-y-5">
+          <div class="w-20 h-20 rounded-full bg-rose-100 text-crimson flex items-center justify-center text-4xl mx-auto shadow">🎖️</div>
+          <div>
+            <span class="px-3 py-1 rounded-full bg-crimson-light text-crimson text-xs font-extrabold">Lencana Pembasmi Mitos Anemia</span>
+            <h4 class="font-nunito font-extrabold text-3xl sm:text-4xl text-slate-dark mt-2">Skor Kamu: ${finalScore} / 100</h4>
+            <p class="text-sm font-bold text-amber-600 mt-1">🔥 Streak Tertinggi: ${mythState.maxStreak} Jawaban Beruntun</p>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 text-xs sm:text-sm text-slate-700">
+            <p>Kamu berhasil menjawab benar <strong>${mythState.score} dari ${total}</strong> pernyataan seputar mitos dan fakta anemia remaja!</p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="startMythGame()" class="px-5 py-3 rounded-xl bg-crimson text-white font-bold text-xs sm:text-sm hover:bg-rose-700">Main Lagi</button>
+            <button onclick="startQuizGame()" class="px-5 py-3 rounded-xl bg-teal-deep text-white font-bold text-xs sm:text-sm hover:bg-teal-darker">Kerjakan Kuis Evaluasi →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. VIDEO MODAL & PUBLISH CONFIGURATION PANEL
+    // -----------------------------------------------------------------------
+    function openVideoModal(key) {
+      let title = '';
+      let source = '';
+      let embedUrl = '';
+      let extUrl = '';
+
+      if (key === 'gejala1') {
+        title = mediaConfig.videoGejala1Title;
+        source = mediaConfig.videoGejala1Source;
+        embedUrl = mediaConfig.videoGejala1Url;
+        extUrl = mediaConfig.videoGejala1External;
+      } else if (key === 'gejala2') {
+        title = mediaConfig.videoGejala2Title;
+        source = mediaConfig.videoGejala2Source;
+        embedUrl = mediaConfig.videoGejala2Url;
+        extUrl = mediaConfig.videoGejala2External;
+      } else {
+        title = mediaConfig.videoPencegahanTitle;
+        source = mediaConfig.videoPencegahanSource;
+        embedUrl = mediaConfig.videoPencegahanUrl;
+        extUrl = mediaConfig.videoPencegahanExternal;
+      }
+
+      document.getElementById('videoModalTitle').textContent = title;
+      document.getElementById('videoModalSource').textContent = source;
+      document.getElementById('videoModalIframe').src = embedUrl;
+      document.getElementById('videoModalExternalLink').href = extUrl;
+      document.getElementById('videoModal').classList.remove('hidden');
+    }
+
+    function closeVideoModal() {
+      document.getElementById('videoModalIframe').src = '';
+      document.getElementById('videoModal').classList.add('hidden');
+    }
+
+    function openConfigModal() {
+      document.getElementById('cfgVideo1').value = mediaConfig.videoGejala1Url;
+      document.getElementById('cfgVideo2').value = mediaConfig.videoGejala2Url;
+      document.getElementById('cfgVideo3').value = mediaConfig.videoPencegahanUrl;
+      document.getElementById('cfgModul1').value = mediaConfig.modulBkkbnUrl;
+      document.getElementById('cfgModul2').value = mediaConfig.bukuSakuKemenkesUrl;
+      document.getElementById('configModal').classList.remove('hidden');
+    }
+
+    function closeConfigModal() {
+      document.getElementById('configModal').classList.add('hidden');
+    }
+
+    function saveMediaConfig() {
+      mediaConfig.videoGejala1Url = document.getElementById('cfgVideo1').value.trim() || DEFAULT_MEDIA_CONFIG.videoGejala1Url;
+      mediaConfig.videoGejala2Url = document.getElementById('cfgVideo2').value.trim() || DEFAULT_MEDIA_CONFIG.videoGejala2Url;
+      mediaConfig.videoPencegahanUrl = document.getElementById('cfgVideo3').value.trim() || DEFAULT_MEDIA_CONFIG.videoPencegahanUrl;
+      mediaConfig.modulBkkbnUrl = document.getElementById('cfgModul1').value.trim() || DEFAULT_MEDIA_CONFIG.modulBkkbnUrl;
+      mediaConfig.bukuSakuKemenkesUrl = document.getElementById('cfgModul2').value.trim() || DEFAULT_MEDIA_CONFIG.bukuSakuKemenkesUrl;
+
+      localStorage.setItem('pinteramia_media_config', JSON.stringify(mediaConfig));
+      closeConfigModal();
+      showToast('Pengaturan link publikasi berhasil disimpan!', '✅');
+    }
+
+    function resetMediaConfig() {
+      mediaConfig = { ...DEFAULT_MEDIA_CONFIG };
+      localStorage.removeItem('pinteramia_media_config');
+      openConfigModal();
+      showToast('Link dikembalikan ke pengaturan awal.', '🔄');
+    }
+
+    function showToast(message, icon = '✅') {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastIcon').textContent = icon;
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3500);
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. INITIALIZATION ON LOAD
+    // -----------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      switchPrevalenceChart('nasional');
+      renderPenyebabCards();
+      renderScreeningChecklist();
+      renderDampakSlide(0);
+      selectPlateSegment('lauk');
+      renderTtdTracker();
+      updateSavedRecordsUI();
+
+      const initialHash = window.location.hash.replace('#', '');
+      if (initialHash && PAGE_META[initialHash]) {
+        navigateTo(initialHash);
+      } else {
+        navigateTo('home');
+      }
+    });
+  </script>
+</body>
+</html>
